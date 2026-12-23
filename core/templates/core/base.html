@@ -14,7 +14,7 @@
         function go() { if (done) return; done = true; evs.forEach(function (e) { removeEventListener(e, go, true); }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-D4L5VPQ7BJ'; document.head.appendChild(s); }
         evs.forEach(function (e) { addEventListener(e, go, { passive: true, capture: true }); });
         addEventListener('load', function () { setTimeout(go, 5000); });
-      })();G
+      })();
     </script>
     {% endif %}
 
