@@ -1,0 +1,11 @@
+{# Logo de Sentinel XO. Uso: {% include '…/_yelmo.html' with clase='h-6 w-6' %} o con grande=1 para la versión de más de 40 px, #}
+{# con la luz que recorre la visera (movimiento y color en perseus.css). Una sola versión grande por página: los id no se repiten. #}
+{% if grande %}<svg class="p-yelmo {{ clase }}" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+        <clipPath id="ylm-v"><path d="M15.9 23.1L32 31.1L48.1 23.1L46.9 28.3L32 36.3L17.1 28.3Z"/></clipPath>
+        <linearGradient id="ylm-l"><stop class="p-yelmo-borde" offset="0" stop-opacity="0"/><stop class="p-yelmo-borde" offset=".3"/><stop offset=".5" stop-color="#f4fdff"/><stop class="p-yelmo-borde" offset=".7"/><stop class="p-yelmo-borde" offset="1" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path fill="#eaf2ff" d="M32 1L55 13L57 41L33.9 61.33V37.9H33.09L49.4 30.4L50.6 21L32 29L13.4 21L14.6 30.4L30.91 37.9H30.1V61.33L7 41L9 13Z"/>
+    <path class="p-yelmo-visor" d="M15.9 23.1L32 31.1L48.1 23.1L46.9 28.3L32 36.3L17.1 28.3Z"/>
+    <g clip-path="url(#ylm-v)"><rect class="p-yelmo-luz" x="-14" y="16" width="28" height="30" fill="url(#ylm-l)"/></g>
+</svg>{% else %}<svg class="{{ clase }}" viewBox="0 0 64 64" aria-hidden="true"><path fill="#eaf2ff" d="M32 1L56 13L58 41L36 59.62V39.05L52.5 31L54 16L32 26L10 16L11.5 31L28 39.05V59.62L6 41L8 13Z"/><path fill="#5fd8ff" d="M10 21L32 31L54 21L52.5 31L32 41L11.5 31Z"/></svg>{% endif %}

@@ -22,7 +22,7 @@ class StaticViewSitemap(BaseSitemap):
 
     def items(self):
         return [
-            'home', 'web', 'apps', 'fintora', 'consultoria', 'precios',
+            'home', 'web', 'apps', 'fintora', 'consultoria', 'sentinel', 'precios',
             'nosotros', 'contacto', 'blog', 'ayuda', 'privacidad',
         ]
 

@@ -1,0 +1,151 @@
+{% extends 'core/base.html' %}
+{% load static i18n perseus %}
+{% block title %}{% trans "Sentinel XO: monitoreo de computadores" %} | Perseus Technology{% endblock %}
+{% block meta_description %}{% trans "Vigilamos el disco, el antivirus y las actualizaciones de tus computadores, y te avisamos cuando algo empieza a fallar. Para personas y empresas en Chile." %}{% endblock %}
+{% block og_title %}Sentinel XO · Perseus Technology{% endblock %}
+{% block og_description %}{% trans "Vigila tus computadores y te avisa cuando algo empieza a fallar." %}{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Sentinel XO",
+      "serviceType": "{% trans 'Monitoreo de computadores'|escapejs %}",
+      "areaServed": "CL",
+      "provider": { "@type": "Organization", "name": "Perseus Technology", "url": "https://perseustechnology.dev/" },
+      "offers": { "@type": "AggregateOffer", "lowPrice": "{{ desde|stringformat:'d' }}", "priceCurrency": "CLP" }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Sentinel XO",
+      "description": "{% trans 'Vigila tus computadores y te avisa cuando algo empieza a fallar.'|escapejs %}",
+      "thumbnailUrl": "https://perseustechnology.dev{% static 'core/img/sentinel-video.webp' %}",
+      "contentUrl": "https://perseustechnology.dev{% static 'core/video/sentinel-xo.mp4' %}",
+      "uploadDate": "2026-12-23T12:00:00-03:00",
+      "duration": "PT1M30S"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [{% for q, a in s.faq %}{ "@type": "Question", "name": "{{ q|escapejs }}", "acceptedAnswer": { "@type": "Answer", "text": "{{ a|escapejs }}" } }{% if not forloop.last %},{% endif %}{% endfor %}]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Perseus Technology", "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}" },
+        { "@type": "ListItem", "position": 2, "name": "{% trans 'Consultoría TI'|escapejs %}", "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'consultoria' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Sentinel XO", "item": "{{ request.build_absolute_uri }}" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-white/[.07]">
+    <div class="pointer-events-none absolute right-[-10%] top-[-20%] h-[800px] w-[900px]" style="background:radial-gradient(closest-side, rgba(95,216,255,.1), transparent)"></div>
+    <div class="relative mx-auto grid max-w-site items-center gap-[clamp(40px,5vw,72px)] px-5 py-[clamp(48px,6vw,88px)] md:px-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+        <div class="flex min-w-0 flex-col gap-7">
+            <a href="{% url 'consultoria' %}" class="font-mono text-xs text-mute no-underline hover:text-bone">{% trans "Consultoría TI" %} / Sentinel XO</a>
+            <h1 class="m-0 text-[clamp(52px,7vw,112px)] font-semibold leading-[.9] tracking-[-0.06em]">Sentinel XO</h1>
+            <p class="m-0 max-w-[26ch] text-[clamp(22px,2vw,30px)] font-medium leading-tight tracking-[-0.02em]">{% trans "Vigila tus computadores y te avisa cuando algo empieza a fallar." %}</p>
+            <p class="m-0 max-w-[46ch] text-[17px] leading-relaxed text-body">{% trans "Un disco que se gasta o un antivirus apagado no hacen ruido. Sentinel XO los revisa todo el día y te lo cuenta en palabras simples." %}</p>
+            <div class="flex flex-wrap items-baseline gap-2.5 border-t border-white/[.08] pt-6"><span class="text-mute">{% trans "desde" %}</span><span class="text-5xl font-semibold tracking-[-0.05em]">{{ desde|pesos }}</span><span class="text-mute">{% trans "CLP / mes" %}</span></div>
+            <div class="flex flex-wrap gap-3">
+                <a href="#planes" class="p-btn p-btn-lg">{% trans "Ver los planes" %}<span class="p-btn-dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></span></a>
+                <a href="{% url 'contacto' %}?asunto={% trans 'Soporte: consulta por Sentinel XO'|urlencode %}" class="p-btn-ghost">{% trans "Hacer una pregunta" %}</a>
+            </div>
+        </div>
+
+        <div class="p-senti" data-estado="calma" x-data="{ i: 0, estados: ['calma', 'atencion', 'critico'] }" :data-estado="estados[i]">
+            <div class="flex justify-center pb-2 pt-4">{% include 'core/partials/_yelmo.html' with grande=1 clase='h-[clamp(120px,16vw,190px)] w-[clamp(120px,16vw,190px)]' %}</div>
+            <div class="grid" aria-live="polite">
+                {% for e in s.ejemplo %}
+                <div class="p-senti-caso" x-show="i === {{ forloop.counter0 }}" {% if not forloop.first %}style="display:none"{% endif %}>
+                    <h2 class="m-0 text-[clamp(26px,2.2vw,32px)] font-semibold leading-tight tracking-[-0.03em]">{{ e.titulo }}</h2>
+                    <p class="m-0 text-[16px] leading-relaxed text-body">{{ e.texto }}</p>
+                    <dl class="m-0 mt-1 flex flex-col">
+                        {% for k, v, nivel in e.filas %}<div class="flex items-center justify-between gap-4 border-t border-white/[.08] py-3 text-[15px]"><dt class="text-mute">{{ k }}</dt><dd class="p-senti-{{ nivel }} m-0">{{ v }}</dd></div>{% endfor %}
+                    </dl>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="p-seg mt-1 w-full" role="group" aria-label="{% trans 'Ejemplos de aviso' %}">
+                {% for e in s.ejemplo %}<button type="button" class="flex-1{% if forloop.first %} on{% endif %}" :class="{ on: i === {{ forloop.counter0 }} }" :aria-pressed="i === {{ forloop.counter0 }}" @click="i = {{ forloop.counter0 }}">{{ e.boton }}</button>{% endfor %}
+            </div>
+            <p class="m-0 text-center text-[13px] text-mute">{% trans "Ejemplo con datos inventados. Toca un estado para ver el aviso." %}</p>
+        </div>
+    </div>
+</section>
+
+<section id="video" class="mx-auto max-w-site scroll-mt-20 px-5 pt-[clamp(56px,7vw,96px)] md:px-14">
+    <figure class="m-0" x-data="{ visto: false }">
+        <div class="relative overflow-hidden rounded-[clamp(18px,2.4vw,32px)] border border-white/[.1] bg-ink">
+            <video x-ref="v" class="block aspect-video w-full" controls playsinline preload="none" width="1600" height="900"
+                   poster="{% static 'core/img/sentinel-video.webp' %}" aria-label="{% trans 'Video de Sentinel XO: 90 segundos, con música y sin voz' %}" @play="visto = true">
+                <source src="{% static 'core/video/sentinel-xo.mp4' %}" type="video/mp4">
+                <a href="{% static 'core/video/sentinel-xo.mp4' %}">{% trans "Ver el video" %}</a>
+            </video>
+            <div x-show="!visto" class="p-video-tapa" style="display:none">
+                <button type="button" class="p-btn p-btn-lg" @click="visto = true; $refs.v.play(); $refs.v.focus()">{% trans "Ver el video" %}<span class="p-btn-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+            </div>
+        </div>
+        <figcaption class="mt-4 max-w-[72ch] text-[14.5px] leading-relaxed text-mute">{% trans "90 segundos, con música y sin voz." %} {% trans "La ayuda de una persona, que aparece en el video, viene incluida en el plan Profesional. En el Básico se cotiza aparte." %}{% if LANGUAGE_CODE == 'en' %} The video is in Spanish.{% endif %}</figcaption>
+    </figure>
+</section>
+
+<section id="planes" class="mx-auto max-w-site scroll-mt-20 px-5 py-[clamp(72px,8vw,112px)] md:px-14">
+    <h2 class="p-h2 max-w-[16ch] pb-10">{% trans "Planes y precios" %}</h2>
+    {% include 'core/partials/_planes_sentinel.html' %}
+</section>
+
+<section class="rounded-t-[40px] bg-bone text-ink">
+    <div class="mx-auto grid max-w-site gap-x-[clamp(40px,6vw,96px)] gap-y-14 px-5 py-[clamp(72px,8vw,112px)] md:px-14 lg:grid-cols-2">
+        <div>
+            <h2 class="m-0 text-[clamp(32px,3.4vw,52px)] font-semibold leading-none tracking-[-0.045em]">{% trans "Lo que hace" %}</h2>
+            <dl class="m-0 mt-8">
+                {% for t, d in s.hace %}<div class="border-t border-ink/[.15] py-5"><dt class="text-xl font-medium tracking-[-0.01em]">{{ t }}</dt><dd class="m-0 mt-1.5 max-w-[52ch] text-base leading-relaxed text-[#3d3d39]">{{ d }}</dd></div>{% endfor %}
+            </dl>
+        </div>
+        <div>
+            <h2 class="m-0 text-[clamp(32px,3.4vw,52px)] font-semibold leading-none tracking-[-0.045em]">{% trans "Lo que no hace" %}</h2>
+            <dl class="m-0 mt-8">
+                {% for t, d in s.no_hace %}<div class="border-t border-ink/[.15] py-5"><dt class="text-xl font-medium tracking-[-0.01em]">{{ t }}</dt><dd class="m-0 mt-1.5 max-w-[52ch] text-base leading-relaxed text-[#3d3d39]">{{ d }}</dd></div>{% endfor %}
+            </dl>
+        </div>
+    </div>
+
+    <div class="mx-auto max-w-site px-5 pb-[clamp(72px,8vw,112px)] md:px-14">
+        <h2 class="p-h2 pb-12">{% trans "Cómo se empieza" %}</h2>
+        <ol class="m-0 grid list-none gap-0 p-0 md:grid-cols-3">
+            {% for t, d in s.pasos %}
+            <li class="relative flex flex-col gap-4 border-t-2 border-ink py-8 md:pr-10">
+                <span class="text-[clamp(56px,6vw,96px)] font-semibold leading-[.8] tracking-[-0.07em]" aria-hidden="true">{{ forloop.counter }}</span>
+                <h3 class="m-0 text-2xl font-semibold tracking-[-0.03em]">{{ t }}</h3>
+                <p class="m-0 max-w-[36ch] text-base leading-relaxed text-[#3d3d39]">{{ d }}</p>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <div class="mx-auto grid max-w-site gap-12 px-5 pb-[clamp(72px,9vw,128px)] md:px-14 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]" x-data="{ open: 1 }">
+        <h2 class="p-h2">{% trans "Preguntas frecuentes" %}</h2>
+        <div class="border-t border-ink/[.15]">
+            {% for q, a in s.faq %}
+            <div class="border-b border-ink/[.15]">
+                <button type="button" @click="open = open === {{ forloop.counter }} ? 0 : {{ forloop.counter }}" class="flex w-full items-center justify-between gap-6 border-0 bg-transparent py-6 text-left text-xl font-medium tracking-[-0.01em] text-ink" :aria-expanded="open === {{ forloop.counter }}">
+                    {{ q }}
+                    <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-ink/20 text-lg transition-transform duration-300" :class="open === {{ forloop.counter }} && 'rotate-45 bg-ink text-acid'">+</span>
+                </button>
+                <div x-show="open === {{ forloop.counter }}" x-transition.opacity {% if not forloop.first %}style="display:none"{% endif %} class="max-w-[60ch] pb-6 text-[17px] leading-relaxed text-[#3d3d39]">{{ a }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<div class="pt-[clamp(48px,6vw,80px)]">{% trans "¿Partimos con tu computador?" as cierre_t %}{% trans "Escribirnos" as cierre_b %}{% trans "Soporte: consulta por Sentinel XO" as cierre_a %}{% include 'core/partials/_cierre.html' with titulo=cierre_t boton=cierre_b asunto=cierre_a %}</div>
+{% endblock %}

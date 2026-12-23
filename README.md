@@ -127,7 +127,7 @@ Cada push corre el [CI](.github/workflows/ci.yml): revisión de configuración d
 ```
 config/                 settings, urls y wsgi
 core/
-├── contenido.py        textos de las divisiones, productos y cotizador
+├── contenido.py        textos de las divisiones, productos, cotizador y planes de Sentinel XO (los precios se cambian solo aquí)
 ├── models.py           casos, blog, tecnologías, imágenes del sitio y contactos
 ├── seguridad.py        defensas del formulario y límites de envío
 ├── views.py

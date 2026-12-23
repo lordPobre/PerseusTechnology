@@ -12,6 +12,108 @@ _TECH_LOCAL = {'amazonwebservices': 'aws'}
 def _stack(*items):
     return [(n, 'core/img/tech/%s.svg' % _TECH_LOCAL.get(p.split('/')[0], p.split('/')[0])) for n, p in items]
 
+# Planes de Sentinel XO (/sentinel-xo/ y /precios/). ESTE ES EL ÚNICO LUGAR DONDE SE CAMBIAN LOS PRECIOS:
+# las tarjetas, los totales, el «desde», Consultoría TI y los datos para Google salen de aquí.
+# Montos en pesos, sin puntos. Personas: IVA incluido. Empresas: por equipo y sin IVA.
+SENTINEL = {
+    'personas': {
+        'nombre': _('Para ti'),
+        'instalacion': 25000,      # una sola vez
+        'equipo_extra': 5000,      # cada computador adicional, al mes
+        'planes': [
+            {'id': 'basico', 'nombre': _('Básico'), 'precio': 9990,
+             'para': _('Para saber a tiempo si algo anda mal.'),
+             'incluye': [
+                 _('Revisa el disco, el antivirus, la batería y Windows'),
+                 _('Te avisa por correo cuando algo necesita atención'),
+                 _('Panel web para ver tu computador cuando quieras'),
+                 _('Resumen semanal y reporte mensual'),
+             ],
+             'no_incluye': _('Sin horas de ayuda: se cotizan aparte'),
+             'asunto': _('Cotización: Sentinel XO, soporte para personas, plan Básico')},
+            {'id': 'profesional', 'nombre': _('Profesional'), 'precio': 19990, 'destacado': True,
+             'para': _('Para tener a quién escribirle cuando pasa algo.'),
+             'incluye': [
+                 _('Todo lo del plan Básico'),
+                 _('1 hora de ayuda remota al mes'),
+                 _('Revisamos contigo cada alerta importante'),
+                 _('Vigila que tu respaldo se esté haciendo'),
+             ],
+             'asunto': _('Cotización: Sentinel XO, soporte para personas, plan Profesional')},
+        ],
+    },
+    'empresas': {
+        'nombre': _('Para tu empresa'),
+        'minimo': 3,
+        'planes': [
+            {'id': 'basico', 'nombre': _('Básico'), 'precio': 9990,
+             'para': _('Para ver el estado de todos los equipos en un solo lugar.'),
+             'incluye': [
+                 _('Revisa disco, antivirus, batería y Windows de cada equipo'),
+                 _('Avisos por correo cuando algo necesita atención'),
+                 _('Panel web, inventario de equipos y programas'),
+                 _('Resumen semanal y reporte mensual'),
+             ],
+             'no_incluye': _('Sin horas de ayuda: se cotizan aparte'),
+             'asunto': _('Cotización: Sentinel XO, soporte para empresas, plan Básico')},
+            {'id': 'profesional', 'nombre': _('Profesional'), 'precio': 24990, 'destacado': True,
+             'para': _('Para una oficina que no tiene a alguien de informática.'),
+             'incluye': [
+                 _('Todo lo del plan Básico'),
+                 _('30 minutos de ayuda remota al mes por equipo'),
+                 _('Vigila que tus respaldos se estén haciendo'),
+                 _('Vigila tu dominio, tu sitio web y tu correo'),
+                 _('Microsoft 365: licencias, cuentas y seguridad'),
+             ],
+             'asunto': _('Cotización: Sentinel XO, soporte para empresas, plan Profesional')},
+            {'id': 'corporativo', 'nombre': _('Corporativo'), 'precio': None,
+             'para': _('Para una empresa con servidores o varias sucursales.'),
+             'incluye': [
+                 _('Todo lo del plan Profesional'),
+                 _('Servidores y sus servicios de Windows'),
+                 _('Equipos de red: router, discos de red y cámaras'),
+                 _('Una visita al mes'),
+             ],
+             'asunto': _('Cotización: Sentinel XO, soporte para empresas, plan Corporativo')},
+        ],
+    },
+    # Ejemplo del inicio de /sentinel-xo/: datos inventados, los mismos tres estados que usa el sistema.
+    'ejemplo': [
+        {'estado': 'calma', 'boton': _('En orden'), 'titulo': _('Todo en orden'),
+         'texto': _('No tienes que hacer nada.'),
+         'filas': [(_('Disco'), _('Sano'), 'ok'), (_('Antivirus'), _('Activo'), 'ok'), ('Windows', _('Al día'), 'ok')]},
+        {'estado': 'atencion', 'boton': _('Conviene mirarlo'), 'titulo': _('El disco C: está casi lleno'),
+         'texto': _('Quedan 22 GB libres. Conviene vaciar la papelera y borrar o mover lo que ya no uses.'),
+         'filas': [(_('Disco'), _('91 % lleno'), 'warn'), (_('Antivirus'), _('Activo'), 'ok'), ('Windows', _('Al día'), 'ok')]},
+        {'estado': 'critico', 'boton': _('Urgente'), 'titulo': _('El disco está fallando'),
+         'texto': _('Respalda hoy tus archivos y escríbenos: hay que cambiarlo antes de que deje de funcionar.'),
+         'filas': [(_('Disco'), _('Con fallas'), 'crit'), (_('Antivirus'), _('Activo'), 'ok'), ('Windows', _('Al día'), 'ok')]},
+    ],
+    'hace': [
+        (_('Revisa el computador todo el día'), _('Disco, antivirus, batería, temperatura, memoria y actualizaciones de Windows, mientras esté encendido y con internet.')),
+        (_('Te avisa en palabras simples'), _('El correo dice qué pasa y qué conviene hacer, sin códigos ni términos técnicos.')),
+        (_('Te cuenta cómo va'), _('Un resumen cada semana y un reporte cada mes, para decidir si conviene reparar o cambiar un equipo.')),
+    ],
+    'no_hace': [
+        (_('No ve tus archivos'), _('No lee documentos, correos, claves, páginas visitadas ni lo que escribes. Tampoco usa la cámara.')),
+        (_('No reemplaza al antivirus ni a los respaldos'), _('Avisa si faltan o si dejaron de funcionar, pero no hace su trabajo.')),
+        (_('No evita todas las fallas'), _('Algunos discos se rompen sin dar señales. Por eso conviene tener siempre un respaldo.')),
+    ],
+    'pasos': [
+        (_('Nos escribes'), _('Nos cuentas cuántos computadores tienes y para qué los usas.')),
+        (_('Lo instalamos'), _('Antes te enviamos los términos, con el detalle de los datos que se leen. Sin tu aceptación no se instala nada.')),
+        (_('Recibes tu acceso'), _('Te llega un correo para crear tu clave y entrar al panel. Desde ahí, Sentinel XO te avisa.')),
+    ],
+    'faq': [
+        (_('¿Pueden ver mis archivos o lo que hago?'), _('No. Sentinel XO lee el estado técnico del equipo: disco, memoria, antivirus, programas instalados y actualizaciones. No lee documentos, correos, claves ni páginas visitadas.')),
+        (_('¿El computador se pondrá más lento?'), _('No debería notarse: es un programa pequeño que toma lecturas cortas. Si notas algo raro, avísanos y lo revisamos.')),
+        (_('¿Sirve para Mac o celulares?'), _('Por ahora solo para computadores con Windows 10 y Windows 11.')),
+        (_('¿Es un servicio de 24 horas?'), _('La vigilancia es automática y funciona todo el día. La ayuda la da una persona y se coordina contigo.')),
+        (_('¿Qué pasa si quiero terminar el servicio?'), _('Avisas con 30 días de anticipación, desinstalamos el programa y eliminamos tus datos, o te los entregamos si los pides.')),
+    ],
+}
+SENTINEL_DESDE = min(p['precio'] for g in ('personas', 'empresas') for p in SENTINEL[g]['planes'] if p['precio'])
+
 DIVISIONES = {
     'web': {
         'n': '01', 'nombre': _('Desarrollo Web'), 'url': 'web',
@@ -67,8 +169,8 @@ DIVISIONES = {
             (_('Seguridad ISO 27001'), _('Controles y procesos alineados a la norma para proteger la información de tu empresa.')),
             (_('Soporte 24/7'), _('Monitoreo proactivo e ingenieros disponibles para incidentes críticos.')),
         ],
-        'precio': {'etiqueta': _('Planes desde'), 'monto': '$25.000', 'unidad': _('CLP / mes'),
-                   'nota': _('Administración de Microsoft 365, respaldos, mantención de hardware, dominios corporativos y asesoría TI.')},
+        'precio': {'etiqueta': _('Monitoreo con Sentinel XO desde'), 'pesos': SENTINEL_DESDE, 'unidad': _('CLP / mes'),
+                   'nota': _('Vigilamos tus computadores y te avisamos cuando algo empieza a fallar. La administración de Microsoft 365, los respaldos y la mantención de hardware se cotizan según lo que necesites.')},
         'tipo_casos': 'consultoria',
         'cierre': _('Ordena tu infraestructura.'),
     },
@@ -93,7 +195,7 @@ COTIZADOR = {
     ],
     'support': [
         {'t': _('Sin plan'), 'p': 0},
-        {'t': _('Soporte TI'), 'p': 25000},
+        {'t': _('Soporte del sitio'), 'p': 25000},
         {'t': _('Soporte y mejoras'), 'p': 60000},
     ],
 }

@@ -1022,3 +1022,378 @@ msgstr "Please check the form: one of the fields is invalid."
 
 msgid "Recibimos varias solicitudes seguidas. Espera unos minutos o escríbenos por WhatsApp."
 msgstr "We received several requests in a row. Please wait a few minutes or message us on WhatsApp."
+
+# Sentinel XO: página, planes y precios
+msgid "Para ti"
+msgstr "For you"
+
+msgid "Básico"
+msgstr "Basic"
+
+msgid "Para saber a tiempo si algo anda mal."
+msgstr "To find out in time if something is wrong."
+
+msgid "Revisa el disco, el antivirus, la batería y Windows"
+msgstr "Checks the disk, antivirus, battery and Windows"
+
+msgid "Te avisa por correo cuando algo necesita atención"
+msgstr "Emails you when something needs attention"
+
+msgid "Panel web para ver tu computador cuando quieras"
+msgstr "Web panel to check your computer whenever you want"
+
+msgid "Resumen semanal y reporte mensual"
+msgstr "Weekly summary and monthly report"
+
+msgid "Sin horas de ayuda: se cotizan aparte"
+msgstr "No support hours included: quoted separately"
+
+msgid "Cotización: Sentinel XO, soporte para personas, plan Básico"
+msgstr "Quote: Sentinel XO, support for individuals, Basic plan"
+
+msgid "Profesional"
+msgstr "Professional"
+
+msgid "Para tener a quién escribirle cuando pasa algo."
+msgstr "To have someone to write to when something happens."
+
+msgid "Todo lo del plan Básico"
+msgstr "Everything in the Basic plan"
+
+msgid "1 hora de ayuda remota al mes"
+msgstr "1 hour of remote support per month"
+
+msgid "Revisamos contigo cada alerta importante"
+msgstr "We go over every important alert with you"
+
+msgid "Cotización: Sentinel XO, soporte para personas, plan Profesional"
+msgstr "Quote: Sentinel XO, support for individuals, Professional plan"
+
+msgid "Para tu empresa"
+msgstr "For your business"
+
+msgid "Para ver el estado de todos los equipos en un solo lugar."
+msgstr "To see the state of every computer in one place."
+
+msgid "Revisa disco, antivirus, batería y Windows de cada equipo"
+msgstr "Checks disk, antivirus, battery and Windows on every computer"
+
+msgid "Avisos por correo cuando algo necesita atención"
+msgstr "Email alerts when something needs attention"
+
+msgid "Panel web, inventario de equipos y programas"
+msgstr "Web panel, inventory of computers and software"
+
+msgid "Cotización: Sentinel XO, soporte para empresas, plan Básico"
+msgstr "Quote: Sentinel XO, support for businesses, Basic plan"
+
+msgid "Para una oficina que no tiene a alguien de informática."
+msgstr "For an office without an IT person."
+
+msgid "30 minutos de ayuda remota al mes por equipo"
+msgstr "30 minutes of remote support per month per computer"
+
+msgid "Vigila que tus respaldos se estén haciendo"
+msgstr "Checks that your backups are actually running"
+
+msgid "Vigila tu dominio, tu sitio web y tu correo"
+msgstr "Watches your domain, website and email"
+
+msgid "Microsoft 365: licencias, cuentas y seguridad"
+msgstr "Microsoft 365: licenses, accounts and security"
+
+msgid "Cotización: Sentinel XO, soporte para empresas, plan Profesional"
+msgstr "Quote: Sentinel XO, support for businesses, Professional plan"
+
+msgid "Corporativo"
+msgstr "Corporate"
+
+msgid "Para una empresa con servidores o varias sucursales."
+msgstr "For a company with servers or several branches."
+
+msgid "Todo lo del plan Profesional"
+msgstr "Everything in the Professional plan"
+
+msgid "Servidores y sus servicios de Windows"
+msgstr "Servers and their Windows services"
+
+msgid "Equipos de red: router, discos de red y cámaras"
+msgstr "Network devices: router, network drives and cameras"
+
+msgid "Una visita al mes"
+msgstr "One visit per month"
+
+msgid "Cotización: Sentinel XO, soporte para empresas, plan Corporativo"
+msgstr "Quote: Sentinel XO, support for businesses, Corporate plan"
+
+msgid "En orden"
+msgstr "All good"
+
+msgid "Todo en orden"
+msgstr "Everything is fine"
+
+msgid "No tienes que hacer nada."
+msgstr "You don't need to do anything."
+
+msgid "Activo"
+msgstr "Active"
+
+msgid "Al día"
+msgstr "Up to date"
+
+msgid "Antivirus"
+msgstr "Antivirus"
+
+msgid "Disco"
+msgstr "Disk"
+
+msgid "Sano"
+msgstr "Healthy"
+
+msgid "Conviene mirarlo"
+msgstr "Worth a look"
+
+msgid "El disco C: está casi lleno"
+msgstr "Drive C: is almost full"
+
+msgid "Quedan 22 GB libres. Conviene vaciar la papelera y borrar o mover lo que ya no uses."
+msgstr "22 GB left. Empty the recycle bin and delete or move whatever you no longer use."
+
+#, no-python-format
+msgid "91 % lleno"
+msgstr "91% full"
+
+msgid "El disco está fallando"
+msgstr "The disk is failing"
+
+msgid "Urgente"
+msgstr "Urgent"
+
+msgid "Respalda hoy tus archivos y escríbenos: hay que cambiarlo antes de que deje de funcionar."
+msgstr "Back up your files today and write to us: it has to be replaced before it stops working."
+
+msgid "Con fallas"
+msgstr "Failing"
+
+msgid "Disco, antivirus, batería, temperatura, memoria y actualizaciones de Windows, mientras esté encendido y con internet."
+msgstr "Disk, antivirus, battery, temperature, memory and Windows updates, while the computer is on and online."
+
+msgid "Revisa el computador todo el día"
+msgstr "Checks the computer all day"
+
+msgid "El correo dice qué pasa y qué conviene hacer, sin códigos ni términos técnicos."
+msgstr "The email says what is happening and what to do about it, with no codes or jargon."
+
+msgid "Te avisa en palabras simples"
+msgstr "Tells you in plain words"
+
+msgid "Te cuenta cómo va"
+msgstr "Keeps you posted"
+
+msgid "Un resumen cada semana y un reporte cada mes, para decidir si conviene reparar o cambiar un equipo."
+msgstr "A summary every week and a report every month, to decide whether to repair or replace a computer."
+
+msgid "No lee documentos, correos, claves, páginas visitadas ni lo que escribes. Tampoco usa la cámara."
+msgstr "It doesn't read documents, emails, passwords, visited pages or what you type. It doesn't use the camera either."
+
+msgid "No ve tus archivos"
+msgstr "It doesn't see your files"
+
+msgid "Avisa si faltan o si dejaron de funcionar, pero no hace su trabajo."
+msgstr "It warns you if they are missing or stopped working, but it doesn't do their job."
+
+msgid "No reemplaza al antivirus ni a los respaldos"
+msgstr "It doesn't replace your antivirus or your backups"
+
+msgid "Algunos discos se rompen sin dar señales. Por eso conviene tener siempre un respaldo."
+msgstr "Some disks break without any sign. That's why you should always have a backup."
+
+msgid "No evita todas las fallas"
+msgstr "It doesn't prevent every failure"
+
+msgid "Nos cuentas cuántos computadores tienes y para qué los usas."
+msgstr "Tell us how many computers you have and what you use them for."
+
+msgid "Nos escribes"
+msgstr "You write to us"
+
+msgid "Antes te enviamos los términos, con el detalle de los datos que se leen. Sin tu aceptación no se instala nada."
+msgstr "First we send you the terms, detailing the data that is read. Nothing is installed without your acceptance."
+
+msgid "Lo instalamos"
+msgstr "We install it"
+
+msgid "Recibes tu acceso"
+msgstr "You get your access"
+
+msgid "Te llega un correo para crear tu clave y entrar al panel. Desde ahí, Sentinel XO te avisa."
+msgstr "You receive an email to create your password and enter the panel. From then on, Sentinel XO keeps you informed."
+
+msgid "No. Sentinel XO lee el estado técnico del equipo: disco, memoria, antivirus, programas instalados y actualizaciones. No lee documentos, correos, claves ni páginas visitadas."
+msgstr "No. Sentinel XO reads the technical state of the computer: disk, memory, antivirus, installed programs and updates. It doesn't read documents, emails, passwords or visited pages."
+
+msgid "¿Pueden ver mis archivos o lo que hago?"
+msgstr "Can you see my files or what I do?"
+
+msgid "No debería notarse: es un programa pequeño que toma lecturas cortas. Si notas algo raro, avísanos y lo revisamos."
+msgstr "You shouldn't notice it: it's a small program that takes short readings. If something feels off, tell us and we'll check it."
+
+msgid "¿El computador se pondrá más lento?"
+msgstr "Will my computer get slower?"
+
+msgid "Por ahora solo para computadores con Windows 10 y Windows 11."
+msgstr "For now, only on computers with Windows 10 and Windows 11."
+
+msgid "¿Sirve para Mac o celulares?"
+msgstr "Does it work on Mac or phones?"
+
+msgid "La vigilancia es automática y funciona todo el día. La ayuda la da una persona y se coordina contigo."
+msgstr "Monitoring is automatic and runs all day. Support is given by a person and scheduled with you."
+
+msgid "¿Es un servicio de 24 horas?"
+msgstr "Is it a 24-hour service?"
+
+msgid "Avisas con 30 días de anticipación, desinstalamos el programa y eliminamos tus datos, o te los entregamos si los pides."
+msgstr "Give us 30 days' notice, and we uninstall the program and delete your data, or hand it over if you ask for it."
+
+msgid "¿Qué pasa si quiero terminar el servicio?"
+msgstr "What if I want to end the service?"
+
+msgid "Monitoreo con Sentinel XO desde"
+msgstr "Sentinel XO monitoring from"
+
+msgid "Vigilamos tus computadores y te avisamos cuando algo empieza a fallar. La administración de Microsoft 365, los respaldos y la mantención de hardware se cotizan según lo que necesites."
+msgstr "We watch your computers and tell you when something starts to fail. Microsoft 365 administration, backups and hardware maintenance are quoted according to what you need."
+
+msgid "Soporte del sitio"
+msgstr "Website support"
+
+msgid "Flujo de caja personal y empresarial bajo control."
+msgstr "Personal and business cash flow under control."
+
+msgid "Monitoreo de computadores"
+msgstr "Computer monitoring"
+
+msgid "Precios de desarrollo web, monitoreo de computadores con Sentinel XO y Fintora, sin costos ocultos."
+msgstr "Pricing for web development, computer monitoring with Sentinel XO and Fintora, with no hidden costs."
+
+msgid "Vigila tus computadores y te avisa cuando algo empieza a fallar."
+msgstr "Watches your computers and tells you when something starts to fail."
+
+msgid "Mira cómo funciona"
+msgstr "See how it works"
+
+msgid "Para trabajos puntuales o lo que no entra en un plan de Sentinel XO."
+msgstr "For one-off jobs or anything a Sentinel XO plan doesn't cover."
+
+msgid "Tipo de cliente"
+msgstr "Customer type"
+
+msgid "¿Cuántos computadores?"
+msgstr "How many computers?"
+
+msgid "Uno menos"
+msgstr "One less"
+
+msgid "Uno más"
+msgstr "One more"
+
+msgid "IVA incluido"
+msgstr "VAT included"
+
+msgid "computadores en total"
+msgstr "computers in total"
+
+msgid "Pedir este plan"
+msgstr "Request this plan"
+
+msgid "Instalación:"
+msgstr "Installation:"
+
+msgid "por una sola vez."
+msgstr "one-time fee."
+
+msgid "Cada computador adicional:"
+msgstr "Each additional computer:"
+
+msgid "al mes, con cualquiera de los dos planes."
+msgstr "per month, with either plan."
+
+msgid "+ IVA por equipo al mes"
+msgstr "+ VAT per computer per month"
+
+msgid "equipos:"
+msgstr "computers:"
+
+msgid "+ IVA al mes"
+msgstr "+ VAT per month"
+
+msgid "en total"
+msgstr "in total"
+
+msgid "Según los equipos y las visitas"
+msgstr "Depends on the computers and visits"
+
+msgid "Pedir cotización"
+msgstr "Request a quote"
+
+#, python-format
+msgid "Desde %(m)s equipos. La instalación se cotiza según cuántos sean y dónde estén."
+msgstr "From %(m)s computers. Installation is quoted according to how many there are and where they are."
+
+msgid "Sentinel XO: monitoreo de computadores"
+msgstr "Sentinel XO: computer monitoring"
+
+msgid "Vigilamos el disco, el antivirus y las actualizaciones de tus computadores, y te avisamos cuando algo empieza a fallar. Para personas y empresas en Chile."
+msgstr "We watch your computers' disk, antivirus and updates, and tell you when something starts to fail. For people and businesses in Chile."
+
+msgid "Un disco que se gasta o un antivirus apagado no hacen ruido. Sentinel XO los revisa todo el día y te lo cuenta en palabras simples."
+msgstr "A wearing disk or a disabled antivirus makes no noise. Sentinel XO checks them all day and tells you in plain words."
+
+msgid "Ver los planes"
+msgstr "See the plans"
+
+msgid "Soporte: consulta por Sentinel XO"
+msgstr "Support: question about Sentinel XO"
+
+msgid "Hacer una pregunta"
+msgstr "Ask a question"
+
+msgid "Ejemplos de aviso"
+msgstr "Alert examples"
+
+msgid "Ejemplo con datos inventados. Toca un estado para ver el aviso."
+msgstr "Example with made-up data. Tap a state to see the alert."
+
+msgid "Planes y precios"
+msgstr "Plans and pricing"
+
+msgid "Lo que hace"
+msgstr "What it does"
+
+msgid "Lo que no hace"
+msgstr "What it doesn't do"
+
+msgid "Cómo se empieza"
+msgstr "How to get started"
+
+msgid "¿Partimos con tu computador?"
+msgstr "Shall we start with your computer?"
+
+msgid "Escribirnos"
+msgstr "Write to us"
+
+msgid "Video de Sentinel XO: 90 segundos, con música y sin voz"
+msgstr "Sentinel XO video: 90 seconds, with music and no voice-over"
+
+msgid "Ver el video"
+msgstr "Watch the video"
+
+msgid "90 segundos, con música y sin voz."
+msgstr "90 seconds, with music and no voice-over."
+
+msgid "La ayuda de una persona, que aparece en el video, viene incluida en el plan Profesional. En el Básico se cotiza aparte."
+msgstr "The help from a person shown in the video is included in the Professional plan. In the Basic plan it is quoted separately."
+
+msgid "Vigila que tu respaldo se esté haciendo"
+msgstr "Checks that your backup is actually running"

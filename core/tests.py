@@ -3,16 +3,23 @@
     python manage.py collectstatic --noinput   # con DEBUG=False las plantillas usan el manifest
     python manage.py test
 """
+import json
+import re
 import time
 from unittest import mock
+from urllib.parse import quote
 
 from django.core import mail, signing
 from django.core.cache import caches
+from django.templatetags.static import static
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils.translation import activate
 
+from .contenido import SENTINEL
 from .models import Contacto
 from .seguridad import SAL_FORMULARIO, ip_cliente, sello_tiempo
+from .templatetags.perseus import pesos
 
 
 def sello_antiguo(segundos=10):
@@ -91,7 +98,7 @@ class ContactoTests(TestCase):
 
 class PaginasTests(TestCase):
     def test_paginas_principales(self):
-        for nombre in ('home', 'web', 'apps', 'fintora', 'consultoria', 'precios', 'nosotros', 'contacto', 'blog', 'ayuda', 'privacidad'):
+        for nombre in ('home', 'web', 'apps', 'fintora', 'consultoria', 'sentinel', 'precios', 'nosotros', 'contacto', 'blog', 'ayuda', 'privacidad'):
             with self.subTest(nombre=nombre):
                 self.assertEqual(self.client.get(reverse(nombre), secure=True).status_code, 200)
 
@@ -127,6 +134,66 @@ class PaginasTests(TestCase):
         self.assertEqual(r['X-Frame-Options'], 'DENY')
         self.assertEqual(r['X-Content-Type-Options'], 'nosniff')
         self.assertTrue(r.has_header('Content-Security-Policy') or r.has_header('Content-Security-Policy-Report-Only'))
+
+
+class PlanesSentinelTests(TestCase):
+    """Los precios viven solo en contenido.SENTINEL: todo lo que se ve tiene que salir de ahí."""
+
+    def setUp(self):
+        activate('es')  # otra prueba pudo dejar el hilo en inglés y reverse() daría /en/...
+        self.addCleanup(activate, 'es')
+
+    def planes(self):
+        return [(g, p) for g in ('personas', 'empresas') for p in SENTINEL[g]['planes']]
+
+    def test_todos_los_precios_se_ven_en_las_dos_paginas(self):
+        for nombre in ('sentinel', 'precios'):
+            html = self.client.get(reverse(nombre), secure=True).content.decode()
+            for g, p in self.planes():
+                with self.subTest(pagina=nombre, grupo=g, plan=p['id']):
+                    self.assertIn(pesos(p['precio']) if p['precio'] else 'A cotizar', html)
+            self.assertIn(pesos(SENTINEL['personas']['instalacion']), html)
+            self.assertIn(pesos(SENTINEL['personas']['equipo_extra']), html)
+
+    def test_ya_no_se_publica_soporte_ti_desde_25_mil(self):
+        # Convivía con planes de $24.990 por equipo y ofrecía más por menos.
+        for nombre in ('precios', 'consultoria'):
+            html = self.client.get(reverse(nombre), secure=True).content.decode()
+            self.assertNotIn('desde $25.000', html)
+            self.assertNotIn('>$25.000<', html)
+
+    def test_cada_plan_lleva_al_contacto_con_su_nombre(self):
+        html = self.client.get(reverse('sentinel'), secure=True).content.decode()
+        for g, p in self.planes():
+            asunto = str(p['asunto'])
+            self.assertIn('?asunto=' + quote(asunto), html)
+            # «Cotización» hace que el formulario conserve el asunto y «soporte» marca Soporte TI
+            self.assertTrue(asunto.startswith('Cotización') and 'soporte' in asunto and len(asunto) <= 150)
+
+    def test_el_video_se_sirve_y_cabe_en_vercel(self):
+        # Vercel corta con error 500 las respuestas de más de 4,5 MB: un video más pesado no se reproduciría.
+        r = self.client.get(static('core/video/sentinel-xo.mp4'), secure=True)
+        self.assertEqual((r.status_code, r['Content-Type']), (200, 'video/mp4'))
+        self.assertLess(int(r['Content-Length']), 4_300_000)
+        # iPhone pide el video por partes
+        parte = self.client.get(static('core/video/sentinel-xo.mp4'), secure=True, HTTP_RANGE='bytes=0-1')
+        self.assertEqual(parte.status_code, 206)
+        self.assertContains(self.client.get(reverse('sentinel'), secure=True), static('core/video/sentinel-xo.mp4'))
+
+    def test_en_ingles_los_miles_van_con_coma_y_no_queda_espanol(self):
+        html = self.client.get('/en/sentinel-xo/', secure=True).content.decode()
+        self.assertIn('$24,990', html)
+        self.assertNotIn('$24.990', html)
+        self.assertIn('What it doesn', html)
+        self.assertNotIn('Lo que no hace', html)
+
+    def test_datos_para_buscadores_son_json_valido(self):
+        for ruta in ('/sentinel-xo/', '/precios/', '/en/sentinel-xo/', '/en/precios/'):
+            html = self.client.get(ruta, secure=True).content.decode()
+            bloques = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            self.assertEqual(len(bloques), 2, ruta)
+            for b in bloques:
+                json.loads(b)
 
 
 class IpClienteTests(TestCase):

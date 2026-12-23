@@ -8,6 +8,7 @@ urlpatterns = [
     path('apps/', views.apps_corporativas, name='apps'),
     path('apps/fintora/', views.fintora, name='fintora'),
     path('consultoria/', views.pagina_consultoria, name='consultoria'),
+    path('sentinel-xo/', views.sentinel_xo, name='sentinel'),
     path('precios/', views.pagina_precios, name='precios'),
     path('nosotros/', views.nosotros, name='nosotros'),
     path('contacto/', views.contacto, name='contacto'),

@@ -1,0 +1,65 @@
+{% load i18n perseus %}
+{# Planes de Sentinel XO. Contexto: s = contenido.SENTINEL. Lo usan /sentinel-xo/ y /precios/. #}
+{# Sin JavaScript se ven los planes para personas; con ?para=empresas se abre directo en empresas. #}
+{% get_current_language as IDIOMA %}
+<div x-data="{ g: 'personas', n: { personas: 1, empresas: {{ s.empresas.minimo }} }, min: { personas: 1, empresas: {{ s.empresas.minimo }} },
+               fmt(v) { return '$' + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '{% if IDIOMA == 'en' %},{% else %}.{% endif %}') } }"
+     x-init="if (new URLSearchParams(window.location.search).get('para') === 'empresas') g = 'empresas'">
+    <div class="flex flex-wrap items-center justify-between gap-5">
+        <div class="p-seg" role="group" aria-label="{% trans 'Tipo de cliente' %}">
+            <button type="button" class="on" :class="{ on: g === 'personas' }" :aria-pressed="g === 'personas'" @click="g = 'personas'">{{ s.personas.nombre }}</button>
+            <button type="button" :class="{ on: g === 'empresas' }" :aria-pressed="g === 'empresas'" @click="g = 'empresas'">{{ s.empresas.nombre }}</button>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-[15px] text-body" id="cuantos">{% trans "¿Cuántos computadores?" %}</span>
+            <div class="p-paso" role="group" aria-labelledby="cuantos">
+                <button type="button" @click="n[g] = Math.max(min[g], n[g] - 1)" :disabled="n[g] <= min[g]" aria-label="{% trans 'Uno menos' %}">−</button>
+                <output x-text="n[g]" aria-live="polite">1</output>
+                <button type="button" @click="n[g] = Math.min(99, n[g] + 1)" aria-label="{% trans 'Uno más' %}">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div x-show="g === 'personas'" class="mt-6">
+        <div class="grid gap-4 md:grid-cols-2">
+            {% for p in s.personas.planes %}
+            <article class="p-plan{% if p.destacado %} is-top{% endif %}">
+                <h3 class="m-0 text-[26px] font-semibold leading-none tracking-[-0.03em]">{{ p.nombre }}</h3>
+                <p class="m-0 text-[15px] leading-relaxed text-body">{{ p.para }}</p>
+                <div>
+                    <div class="flex flex-wrap items-baseline gap-x-2"><span class="text-[clamp(44px,4.4vw,56px)] font-semibold leading-none tracking-[-0.05em]" x-text="fmt({{ p.precio }} + (n.personas - 1) * {{ s.personas.equipo_extra }})">{{ p.precio|pesos }}</span><span class="text-mute">{% trans "CLP / mes" %}</span></div>
+                    <p class="m-0 mt-2.5 text-[13.5px] text-mute">{% trans "IVA incluido" %}<span x-show="n.personas > 1" style="display:none">, <span x-text="n.personas"></span> {% trans "computadores en total" %}</span></p>
+                </div>
+                {% include 'core/partials/_plan_lista.html' %}
+                <a href="{% url 'contacto' %}?asunto={{ p.asunto|urlencode }}" class="{% if p.destacado %}p-btn p-btn-lg justify-between{% else %}p-btn-ghost justify-center{% endif %}">{% trans "Pedir este plan" %}{% if p.destacado %}<span class="p-btn-dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>{% endif %}</a>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="m-0 mt-5 max-w-[72ch] text-[14.5px] leading-relaxed text-mute">{% trans "Instalación:" %} {{ s.personas.instalacion|pesos }} {% trans "por una sola vez." %} {% trans "Cada computador adicional:" %} {{ s.personas.equipo_extra|pesos }} {% trans "al mes, con cualquiera de los dos planes." %}</p>
+    </div>
+
+    <div x-show="g === 'empresas'" style="display:none" class="mt-6">
+        <div class="grid gap-4 lg:grid-cols-3">
+            {% for p in s.empresas.planes %}
+            <article class="p-plan{% if p.destacado %} is-top{% endif %}">
+                <h3 class="m-0 text-[26px] font-semibold leading-none tracking-[-0.03em]">{{ p.nombre }}</h3>
+                <p class="m-0 text-[15px] leading-relaxed text-body">{{ p.para }}</p>
+                {% if p.precio %}
+                <div>
+                    <div class="flex flex-wrap items-baseline gap-x-2"><span class="text-[clamp(44px,3.6vw,52px)] font-semibold leading-none tracking-[-0.05em]">{{ p.precio|pesos }}</span><span class="mt-2 basis-full text-mute">{% trans "+ IVA por equipo al mes" %}</span></div>
+                    <p class="m-0 mt-2.5 text-[13.5px] leading-relaxed text-mute"><span x-text="n.empresas">{{ s.empresas.minimo }}</span> {% trans "equipos:" %} <b class="font-medium text-bone" x-text="fmt({{ p.precio }} * n.empresas)"></b> {% trans "+ IVA al mes" %} (<span x-text="fmt({{ p.precio }} * n.empresas * 1.19)"></span> {% trans "en total" %})</p>
+                </div>
+                {% else %}
+                <div>
+                    <div class="text-[clamp(44px,3.6vw,52px)] font-semibold leading-none tracking-[-0.05em]">{% trans "A cotizar" %}</div>
+                    <p class="m-0 mt-2 text-mute">{% trans "Según los equipos y las visitas" %}</p>
+                </div>
+                {% endif %}
+                {% include 'core/partials/_plan_lista.html' %}
+                <a href="{% url 'contacto' %}?asunto={{ p.asunto|urlencode }}" class="{% if p.destacado %}p-btn p-btn-lg justify-between{% else %}p-btn-ghost justify-center{% endif %}">{% if p.precio %}{% trans "Pedir este plan" %}{% else %}{% trans "Pedir cotización" %}{% endif %}{% if p.destacado %}<span class="p-btn-dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>{% endif %}</a>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="m-0 mt-5 max-w-[72ch] text-[14.5px] leading-relaxed text-mute">{% blocktrans with m=s.empresas.minimo %}Desde {{ m }} equipos. La instalación se cotiza según cuántos sean y dónde estén.{% endblocktrans %}</p>
+    </div>
+</div>

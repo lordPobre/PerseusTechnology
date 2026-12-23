@@ -14,7 +14,7 @@
         function go() { if (done) return; done = true; evs.forEach(function (e) { removeEventListener(e, go, true); }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-D4L5VPQ7BJ'; document.head.appendChild(s); }
         evs.forEach(function (e) { addEventListener(e, go, { passive: true, capture: true }); });
         addEventListener('load', function () { setTimeout(go, 5000); });
-      })();
+      })();G
     </script>
     {% endif %}
 
@@ -80,6 +80,7 @@
             </a>
 
             <nav class="hidden items-center gap-1 rounded-full border border-white/[.08] bg-white/[.03] p-1 lg:flex">
+                <a href="{% url 'sentinel' %}" class="p-navlink flex items-center gap-2 whitespace-nowrap">{% include 'core/partials/_yelmo.html' with clase='h-4 w-4 flex-none' %}Sentinel XO</a>
                 <div class="relative" @click.outside="sol = false">
                     <button type="button" @click="sol = !sol" class="p-navlink flex items-center gap-1.5">{% trans "Soluciones" %}
                         <svg width="12" height="12" viewBox="0 0 24 24" class="transition-transform" :class="sol && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -121,6 +122,7 @@
                 <a href="{% url 'web' %}" class="p-mobilelink">{% trans "Desarrollo Web" %}</a>
                 <a href="{% url 'apps' %}" class="p-mobilelink">{% trans "Apps Corporativas" %}</a>
                 <a href="{% url 'consultoria' %}" class="p-mobilelink">{% trans "Consultoría TI" %}</a>
+                <a href="{% url 'sentinel' %}" class="p-mobilelink">Sentinel XO</a>
                 <a href="{% url 'precios' %}" class="p-mobilelink">{% trans "Precios" %}</a>
                 <a href="{% url 'home' %}#casos" class="p-mobilelink" @click="menu = false">{% trans "Casos" %}</a>
                 <a href="{% url 'nosotros' %}" class="p-mobilelink">{% trans "Nosotros" %}</a>
@@ -159,6 +161,7 @@
                 <a href="{% url 'web' %}" class="p-footlink">{% trans "Desarrollo Web" %}</a>
                 <a href="{% url 'apps' %}" class="p-footlink">{% trans "Apps Corporativas" %}</a>
                 <a href="{% url 'consultoria' %}" class="p-footlink">{% trans "Consultoría TI" %}</a>
+                <a href="{% url 'sentinel' %}" class="p-footlink">Sentinel XO</a>
                 <a href="{% url 'precios' %}" class="p-footlink">{% trans "Precios" %}</a>
                 <a href="{% url 'blog' %}" class="p-footlink">{% trans "Blog" %}</a>
                 <a href="{% url 'ayuda' %}" class="p-footlink">{% trans "Ayuda" %}</a>

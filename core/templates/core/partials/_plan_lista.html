@@ -1,0 +1,4 @@
+<ul class="m-0 flex flex-1 list-none flex-col gap-2.5 border-t border-white/[.08] p-0 pt-5 text-[15px] leading-snug text-[#dcdcd5]">
+    {% for x in p.incluye %}<li class="flex gap-2.5"><span class="w-3.5 flex-none text-acid" aria-hidden="true">✓</span><span>{{ x }}</span></li>{% endfor %}
+    {% if p.no_incluye %}<li class="flex gap-2.5 text-mute"><span class="w-3.5 flex-none" aria-hidden="true">–</span><span>{{ p.no_incluye }}</span></li>{% endif %}
+</ul>

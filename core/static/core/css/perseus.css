@@ -11,6 +11,7 @@ input::placeholder, textarea::placeholder { color: #6f6f69; }
 /* Navegación */
 .p-navlink { padding: 8px 16px; border-radius: 999px; font-size: 14px; color: #cfcfc8; text-decoration: none; background: none; border: 0; cursor: pointer; font-family: inherit; }
 .p-navlink:hover { background: rgba(255,255,255,.07); color: var(--bone); }
+@media (min-width: 1024px) and (max-width: 1179px) { .p-navlink { padding-inline: 11px; } } /* seis enlaces: en notebooks chicos no cabían con el botón */
 .p-menuitem { display: flex; align-items: flex-start; gap: 14px; padding: 14px; border-radius: 18px; color: var(--bone); text-decoration: none; }
 .p-menuitem:hover { background: rgba(255,255,255,.05); color: var(--bone); }
 .p-menuitem b { display: block; font-weight: 600; font-size: 15px; }
@@ -26,6 +27,8 @@ input::placeholder, textarea::placeholder { color: #6f6f69; }
 .p-btn-dot { width: 32px; height: 32px; border-radius: 999px; background: var(--ink); color: var(--acid); display: flex; align-items: center; justify-content: center; flex: none; }
 .p-btn-lg { padding: 8px 8px 8px 24px; gap: 14px; font-size: 16px; }
 .p-btn-lg .p-btn-dot { width: 40px; height: 40px; }
+/* «hidden sm:flex» del botón de la cabecera: sin esto .p-btn lo mostraba igual en el celular y aplastaba el menú */
+@media (max-width: 639px) { header .p-btn.hidden { display: none; } }
 .p-btn-ghost { display: inline-flex; align-items: center; padding: 0 24px; min-height: 56px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); color: var(--bone); text-decoration: none; font-weight: 500; font-size: 16px; white-space: nowrap; }
 .p-btn-ghost:hover { background: rgba(255,255,255,.06); color: var(--bone); }
 
@@ -108,12 +111,50 @@ body > header { view-transition-name: site-header; }
 .p-navbar.on { opacity: 1; animation: pNavbar 8s cubic-bezier(.1,.6,.2,1) forwards; }
 @keyframes pNavbar { 0% { transform: scaleX(0); } 8% { transform: scaleX(.35); } 100% { transform: scaleX(.92); } }
 
+/* Selector de dos o tres opciones y contador (planes de Sentinel XO) */
+.p-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+.p-seg button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; color: #cfcfc8; font: 500 15px/1.2 'Geist', system-ui, sans-serif; cursor: pointer; }
+.p-seg button:hover { color: var(--bone); }
+.p-seg button.on { background: var(--bone); color: var(--ink); }
+.p-paso { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); }
+.p-paso button { width: 44px; height: 44px; border: 0; border-radius: 999px; background: none; color: var(--bone); font: 400 22px/1 'Geist', system-ui, sans-serif; cursor: pointer; }
+.p-paso button:hover:not(:disabled) { background: rgba(255,255,255,.08); }
+.p-paso button:disabled { color: #55554f; cursor: default; }
+.p-paso output { min-width: 32px; text-align: center; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.p-plan { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: clamp(24px, 2.4vw, 32px); border-radius: 28px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); }
+/* Nombre, frase, precio, lista y botón quedan a la misma altura en todas las tarjetas de la fila */
+@supports (grid-template-rows: subgrid) { .p-plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 20px; } }
+.p-plan.is-top { border-color: rgba(198,255,61,.55); background: rgba(198,255,61,.045); }
+
+/* Sentinel XO: el yelmo y el aviso de ejemplo. La visera cambia de color con el estado */
+.p-senti { --luz: #5fd8ff; display: flex; flex-direction: column; gap: 22px; min-width: 0; padding: clamp(22px, 2.4vw, 32px); border-radius: 32px; border: 1px solid rgba(255,255,255,.1); background: rgba(10,14,20,.72); }
+.p-senti[data-estado="atencion"] { --luz: #ffb547; }
+.p-senti[data-estado="critico"] { --luz: #ff5c75; }
+.p-senti-caso { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 12px; }
+.p-senti .p-seg button { padding: 0 10px; font-size: 14px; }
+.p-senti-ok { color: var(--bone); }
+.p-senti-warn { color: #ffb547; font-weight: 600; }
+.p-senti-crit { color: #ff7f92; font-weight: 600; }
+.p-video-tapa { position: absolute; left: clamp(14px, 3.6vw, 60px); bottom: clamp(52px, 8.5vw, 124px); }
+@media (max-width: 767px) { .p-video-tapa { display: none !important; } } /* en el celular basta el botón del propio reproductor */
+.p-yelmo-visor { fill: var(--luz, #5fd8ff); transition: fill .4s; }
+.p-yelmo-borde { stop-color: var(--luz, #5fd8ff); }
+[data-estado="calma"] .p-yelmo-visor { animation: pYelmoCede 6s linear infinite; }
+[data-estado="calma"] .p-yelmo-luz { animation: pYelmoRecorre 6s cubic-bezier(.45,0,.55,1) infinite; }
+[data-estado="atencion"] .p-yelmo-visor { animation: pYelmoRespira 2.6s ease-in-out infinite; }
+[data-estado="critico"] .p-yelmo-visor { animation: pYelmoLate 1.7s ease-out infinite; }
+@keyframes pYelmoCede { 0%, 4% { opacity: 1; } 9%, 30% { opacity: .34; } 38%, 100% { opacity: 1; } }
+@keyframes pYelmoRecorre { 0%, 4% { transform: translateX(0); } 20% { transform: translateX(47px); } 37%, 100% { transform: translateX(0); } }
+@keyframes pYelmoRespira { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes pYelmoLate { 0%, 34%, 100% { opacity: 1; } 12% { opacity: .25; } 24% { opacity: 1; } 30% { opacity: .4; } }
+
 /* Revelado al scroll (lo activa site.js) */
 .p-reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .p-reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .p-marquee-track, .p-fill { animation: none; }
+  .p-yelmo-visor, .p-yelmo-luz { animation: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   .p-reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }

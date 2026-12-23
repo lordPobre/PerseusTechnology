@@ -47,6 +47,17 @@ def imagen_sitio(clave, width=1600, fallback=''):
         return ''
 
 
+@register.filter
+def pesos(monto):
+    """24990 → $24.990 en español y $24,990 en inglés (ahí «$24.990» se leería como 24 dólares con 99)."""
+    from django.utils.translation import get_language
+    try:
+        texto = f'{int(monto):,}'
+    except (TypeError, ValueError):
+        return ''
+    return '$' + (texto if (get_language() or '').startswith('en') else texto.replace(',', '.'))
+
+
 @register.simple_tag
 def sello_formulario():
     """Valor del campo oculto `ts` (anti-bots) de los formularios de contacto."""
