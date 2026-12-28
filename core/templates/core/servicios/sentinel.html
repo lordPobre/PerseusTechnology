@@ -24,8 +24,8 @@
       "description": "{% trans 'Vigila tus computadores y te avisa cuando algo empieza a fallar.'|escapejs %}",
       "thumbnailUrl": "https://perseustechnology.dev{% static 'core/img/sentinel-video.webp' %}",
       "contentUrl": "https://perseustechnology.dev{% static 'core/video/sentinel-xo.mp4' %}",
-      "uploadDate": "2026-12-23T12:00:00-03:00",
-      "duration": "PT1M30S"
+      "uploadDate": "2026-12-28T12:00:00-03:00",
+      "duration": "PT1M"
     },
     {
       "@type": "FAQPage",
@@ -85,15 +85,18 @@
     <figure class="m-0" x-data="{ visto: false }">
         <div class="relative overflow-hidden rounded-[clamp(18px,2.4vw,32px)] border border-white/[.1] bg-ink">
             <video x-ref="v" class="block aspect-video w-full" controls playsinline preload="none" width="1600" height="900"
-                   poster="{% static 'core/img/sentinel-video.webp' %}" aria-label="{% trans 'Video de Sentinel XO: 90 segundos, con música y sin voz' %}" @play="visto = true">
-                <source src="{% static 'core/video/Sentinel XO - Video web.mp4' %}" type="video/mp4">
-                <a href="{% static 'core/video/Sentinel XO - Video web.mp4' %}">{% trans "Ver el video" %}</a>
+                   poster="{% static 'core/img/sentinel-video.webp' %}" aria-label="{% trans 'Video de Sentinel XO: 60 segundos, con música y sin voz' %}" @play="visto = true">
+                {# Vercel no entrega archivos de más de 4,5 MB: con uno más pesado, el reproductor queda en error. Hay una prueba que lo revisa. #}
+                {# El primero (AV1) se ve más nítido con el mismo peso; el navegador que no lo conoce usa el segundo (H.264). #}
+                <source src="{% static 'core/video/sentinel-xo-av1.mp4' %}" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
+                <source src="{% static 'core/video/sentinel-xo.mp4' %}" type="video/mp4">
+                <a href="{% static 'core/video/sentinel-xo.mp4' %}">{% trans "Ver el video" %}</a>
             </video>
             <div x-show="!visto" class="p-video-tapa" style="display:none">
                 <button type="button" class="p-btn p-btn-lg" @click="visto = true; $refs.v.play(); $refs.v.focus()">{% trans "Ver el video" %}<span class="p-btn-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
             </div>
         </div>
-        <figcaption class="mt-4 max-w-[72ch] text-[14.5px] leading-relaxed text-mute">{% trans "90 segundos, con música y sin voz." %} {% trans "La ayuda de una persona, que aparece en el video, viene incluida en el plan Profesional. En el Básico se cotiza aparte." %}{% if LANGUAGE_CODE == 'en' %} The video is in Spanish.{% endif %}</figcaption>
+        <figcaption class="mt-4 max-w-[72ch] text-[14.5px] leading-relaxed text-mute">{% trans "60 segundos, con música y sin voz. Los datos son de ejemplo." %} {% trans "El mapa de la red es para empresas, en el plan Corporativo. La ayuda de una persona viene incluida en el plan Profesional; en el Básico se cotiza aparte." %}{% if LANGUAGE_CODE == 'en' %} The video is in Spanish.{% endif %}</figcaption>
     </figure>
 </section>
 

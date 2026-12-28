@@ -34,7 +34,7 @@
     <div class="pointer-events-none relative z-[2] order-2 mx-auto flex w-full max-w-site flex-1 flex-col justify-between gap-12 px-5 pb-10 pt-12 md:px-14 lg:order-1 lg:pt-[104px]">
         <div class="pointer-events-auto flex max-w-[780px] flex-col gap-8">
             <h1 class="m-0 text-[clamp(52px,7.6vw,132px)] font-semibold leading-[.92] tracking-[-0.055em]">{% trans "Fabricamos el software que" %} <span class="text-acid">{% trans "mueve" %}</span> {% trans "tu empresa." %}</h1>
-            <p class="m-0 max-w-[52ch] text-[clamp(17px,1.35vw,20px)] leading-relaxed text-body">{% trans "Plataformas web, apps corporativas e infraestructura TI. Un solo equipo de ingeniería, desde el diagnóstico hasta el soporte 24/7." %}</p>
+            <p class="m-0 max-w-[52ch] text-[clamp(17px,1.35vw,20px)] leading-relaxed text-body">{% trans "Plataformas web, apps corporativas e infraestructura TI. Un solo equipo de ingeniería, desde el diagnóstico hasta el soporte." %}</p>
             <div class="flex flex-wrap gap-3">
                 <a href="#contacto" class="p-btn p-btn-lg">{% trans "Agenda un diagnóstico" %}<span class="p-btn-dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
                 <a href="#casos" class="p-btn-ghost">{% trans "Ver casos" %}</a>
@@ -44,7 +44,7 @@
             <div class="grid grid-cols-3 rounded-[20px] border border-white/[.08] bg-ink/55 backdrop-blur-md">
                 <div class="px-4 py-4 sm:px-6"><div class="text-2xl font-semibold tracking-[-0.04em] sm:text-[28px]">&lt;24 h</div><div class="mt-0.5 text-[12.5px] text-mute">{% trans "Primera respuesta" %}</div></div>
                 <div class="border-l border-white/[.08] px-4 py-4 sm:px-6"><div class="text-2xl font-semibold tracking-[-0.04em] sm:text-[28px]">99,9%</div><div class="mt-0.5 text-[12.5px] text-mute">{% trans "Uptime administrado" %}</div></div>
-                <div class="border-l border-white/[.08] px-4 py-4 sm:px-6"><div class="text-2xl font-semibold tracking-[-0.04em] sm:text-[28px]">24/7</div><div class="mt-0.5 text-[12.5px] text-mute">{% trans "Soporte TI" %}</div></div>
+                <div class="border-l border-white/[.08] px-4 py-4 sm:px-6"><div class="text-2xl font-semibold tracking-[-0.04em] sm:text-[28px]">24 h</div><div class="mt-0.5 text-[12.5px] text-mute">{% trans "Monitoreo automático" %}</div></div>
             </div>
             <span class="p-label text-faint"></span>
         </div>
@@ -97,8 +97,8 @@
             </div>
             <div class="flex flex-col gap-4">
                 <h3 class="m-0 text-[clamp(28px,2.6vw,40px)] font-semibold leading-none tracking-[-0.04em]">{% trans "Consultoría e Infraestructura TI" %}</h3>
-                <p class="m-0 max-w-[46ch] text-base leading-relaxed text-body">{% trans "Estrategia cloud, Microsoft 365, bases de datos y seguridad alineada a ISO 27001, con monitoreo y soporte 24/7." %}</p>
-                <div class="flex flex-wrap gap-1.5"><span class="p-chip">Cloud</span><span class="p-chip">Microsoft 365</span><span class="p-chip">{% trans "Bases de datos" %}</span><span class="p-chip">ISO 27001</span></div>
+                <p class="m-0 max-w-[46ch] text-base leading-relaxed text-body">{% trans "Estrategia cloud, Microsoft 365, bases de datos y buenas prácticas de seguridad, con monitoreo todo el día." %}</p>
+                <div class="flex flex-wrap gap-1.5"><span class="p-chip">Cloud</span><span class="p-chip">Microsoft 365</span><span class="p-chip">{% trans "Bases de datos" %}</span><span class="p-chip">{% trans "Seguridad" %}</span></div>
                 <span class="mt-2 flex items-center gap-2 text-sm font-medium text-acid">{% trans "Ver servicios cloud" %} →</span>
             </div>
         </a>
@@ -159,8 +159,8 @@
                 <div x-show="step === 3" style="display:none" class="flex flex-col gap-5">
                     <span class="text-[clamp(80px,10vw,160px)] font-semibold leading-[.8] tracking-[-0.07em]">04</span>
                     <h3 class="m-0 text-[clamp(28px,2.8vw,44px)] font-semibold leading-none tracking-[-0.04em]">{% trans "Te acompañamos en producción." %}</h3>
-                    <p class="m-0 max-w-[44ch] text-[17px] leading-relaxed text-[#3d3d39]">{% trans "Desplegamos en tus servidores o en nuestra nube de alta disponibilidad, y nuestro equipo asume el monitoreo 24/7." %}</p>
-                    <div class="flex flex-wrap gap-2 pt-4"><span class="p-out">{% trans "Despliegue" %}</span><span class="p-out">{% trans "Monitoreo 24/7" %}</span><span class="p-out">{% trans "Mejora continua" %}</span></div>
+                    <p class="m-0 max-w-[44ch] text-[17px] leading-relaxed text-[#3d3d39]">{% trans "Desplegamos en tus servidores o en nuestra nube de alta disponibilidad, y nuestro equipo asume el monitoreo." %}</p>
+                    <div class="flex flex-wrap gap-2 pt-4"><span class="p-out">{% trans "Despliegue" %}</span><span class="p-out">{% trans "Monitoreo" %}</span><span class="p-out">{% trans "Mejora continua" %}</span></div>
                 </div>
             </div>
         </div>

@@ -296,7 +296,7 @@
   class Infra extends Base {
     build() {
       const root = h('div', FRAME);
-      root.appendChild(bar('monitor · 24/7', DOT + 'en línea'));
+      root.appendChild(bar('infraestructura', DOT + 'en línea'));
       const stats = h('div', 'flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;border-bottom:1px solid rgba(255,255,255,.07)');
       this.st = ['Uptime', 'Latencia', 'Incidentes'].map((t, i) => {
         const s = h('div', 'padding:10px 16px;min-width:0;' + (i ? 'border-left:1px solid rgba(255,255,255,.07)' : ''), '<div style="font-size:11px;color:' + MUTE + '">' + t + '</div><div style="font-size:18px;font-weight:600;letter-spacing:-.03em;margin-top:2px;transition:color .3s">—</div>');

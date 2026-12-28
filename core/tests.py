@@ -9,6 +9,7 @@ import time
 from unittest import mock
 from urllib.parse import quote
 
+from django.conf import settings
 from django.core import mail, signing
 from django.core.cache import caches
 from django.templatetags.static import static
@@ -170,15 +171,28 @@ class PlanesSentinelTests(TestCase):
             # «Cotización» hace que el formulario conserve el asunto y «soporte» marca Soporte TI
             self.assertTrue(asunto.startswith('Cotización') and 'soporte' in asunto and len(asunto) <= 150)
 
-    def test_el_video_se_sirve_y_cabe_en_vercel(self):
-        # Vercel corta con error 500 las respuestas de más de 4,5 MB: un video más pesado no se reproduciría.
-        r = self.client.get(static('core/video/sentinel-xo.mp4'), secure=True)
-        self.assertEqual((r.status_code, r['Content-Type']), (200, 'video/mp4'))
-        self.assertLess(int(r['Content-Length']), 4_300_000)
-        # iPhone pide el video por partes
-        parte = self.client.get(static('core/video/sentinel-xo.mp4'), secure=True, HTTP_RANGE='bytes=0-1')
-        self.assertEqual(parte.status_code, 206)
-        self.assertContains(self.client.get(reverse('sentinel'), secure=True), static('core/video/sentinel-xo.mp4'))
+    def test_el_video_de_la_pagina_se_reproduce(self):
+        """Se revisa el archivo que la página pide de verdad, no uno con nombre fijo."""
+        for ruta in ('/sentinel-xo/', '/en/sentinel-xo/'):
+            html = self.client.get(ruta, secure=True).content.decode()
+            video = re.search(r'<video.*?</video>', html, re.S).group()
+            archivos = re.findall(r'<source src="([^"]+)"', video)
+            self.assertEqual(len(archivos), 2, ruta)
+            self.assertIn(f'"contentUrl": "https://perseustechnology.dev{archivos[-1]}"', html)
+            for archivo in archivos:
+                r = self.client.get(archivo, secure=True)
+                self.assertEqual((r.status_code, r['Content-Type']), (200, 'video/mp4'), archivo)
+                # iPhone pide el video por partes
+                parte = self.client.get(archivo, secure=True, HTTP_RANGE='bytes=0-1')
+                self.assertEqual(parte.status_code, 206, archivo)
+            tapa = re.search(r'poster="([^"]+)"', video).group(1)
+            self.assertEqual(self.client.get(tapa, secure=True).status_code, 200, tapa)
+
+    def test_ningun_archivo_supera_lo_que_entrega_vercel(self):
+        # Vercel responde error 500 si un archivo pesa más de 4,5 MB: en la página se ve como un video o imagen rota.
+        pesados = [f'{f.name}: {f.stat().st_size / 1e6:.1f} MB' for f in (settings.BASE_DIR / 'core/static').rglob('*')
+                   if f.is_file() and f.stat().st_size > 4_300_000]
+        self.assertEqual(pesados, [])
 
     def test_en_ingles_los_miles_van_con_coma_y_no_queda_espanol(self):
         html = self.client.get('/en/sentinel-xo/', secure=True).content.decode()
@@ -194,6 +208,19 @@ class PlanesSentinelTests(TestCase):
             self.assertEqual(len(bloques), 2, ruta)
             for b in bloques:
                 json.loads(b)
+
+
+class PromesasTests(TestCase):
+    def test_no_se_promete_soporte_24_7_ni_una_certificacion_que_no_hay(self):
+        """La ayuda se coordina con el cliente y no hay certificación ISO 27001: ninguna página puede decir lo contrario."""
+        rutas = re.findall(r'<loc>https?://[^/]+(/.*?)</loc>', self.client.get('/sitemap.xml', secure=True).content.decode())
+        self.assertGreater(len(rutas), 15)
+        for ruta in rutas:
+            html = self.client.get(ruta, secure=True).content.decode()
+            for frase in ('24/7', '27001'):
+                self.assertNotIn(frase, html, ruta)
+        demos = (settings.BASE_DIR / 'core/static/core/js/perseus-live.js').read_text(encoding='utf-8')
+        self.assertNotIn('24/7', demos)
 
 
 class SeguridadSentinelTests(TestCase):

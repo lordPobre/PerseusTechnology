@@ -33,7 +33,7 @@ Sitio corporativo de Perseus Technology, empresa chilena de ingeniería de softw
 
 | 01 · Desarrollo Web | 02 · Apps Corporativas | 03 · Consultoría e Infraestructura TI |
 | --- | --- | --- |
-| Sitios corporativos y e-commerce sobre Django y Next.js que cargan rápido y posicionan en Google. | Apps a medida que reemplazan planillas y procesos manuales, sobre la misma base que Fintora. | Estrategia cloud, Microsoft 365, bases de datos y seguridad alineada a ISO 27001, con soporte 24/7. |
+| Sitios corporativos y e-commerce sobre Django y Next.js que cargan rápido y posicionan en Google. | Apps a medida que reemplazan planillas y procesos manuales, sobre la misma base que Fintora. | Estrategia cloud, Microsoft 365, bases de datos y buenas prácticas de seguridad, con monitoreo todo el día. |
 
 <p align="center">
   <img src="docs/img/servicios.jpg" alt="Sección «Tres capas. Un solo equipo.» con las tarjetas de las tres divisiones" width="100%">

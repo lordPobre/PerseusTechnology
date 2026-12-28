@@ -226,7 +226,7 @@ DIVISIONES = {
         'demo': 'perseus-infra', 'demo_label': _('Monitor de infraestructura. Haz clic en un nodo para simular una falla.'),
         'stack': _stack(('AWS', 'amazonwebservices/amazonwebservices-original-wordmark'), ('Azure', 'azure/azure-original'), ('Linux', 'linux/linux-original'), ('Docker', 'docker/docker-original'), ('PostgreSQL', 'postgresql/postgresql-original')),
         'h1': _('Infraestructura TI'), 'h1_acento': _('que no se detiene.'),
-        'sub': _('Estrategia cloud, administración de Microsoft 365, bases de datos y seguridad de la información. Diseñamos, migramos y operamos tu infraestructura con soporte 24/7.'),
+        'sub': _('Estrategia cloud, administración de Microsoft 365, bases de datos y seguridad de la información. Diseñamos, migramos y operamos tu infraestructura, con monitoreo todo el día y soporte coordinado contigo.'),
         'cta': _('Agendar diagnóstico'),
         'caps_titulo': _('Lo que administramos.'),
         'caps_intro': _('Partimos con un diagnóstico de lo que ya tienes y entregamos un plan priorizado por riesgo y costo.'),
@@ -234,8 +234,8 @@ DIVISIONES = {
             (_('Estrategia cloud'), _('Arquitectura y migración a la nube con costos previsibles y alta disponibilidad.')),
             (_('Microsoft 365'), _('Administración de cuentas, licencias, correo y colaboración con políticas de seguridad claras.')),
             (_('Bases de datos'), _('Diseño, respaldo y optimización para que tus sistemas respondan bajo carga.')),
-            (_('Seguridad ISO 27001'), _('Controles y procesos alineados a la norma para proteger la información de tu empresa.')),
-            (_('Soporte 24/7'), _('Monitoreo proactivo e ingenieros disponibles para incidentes críticos.')),
+            (_('Buenas prácticas de seguridad'), _('Accesos por persona, verificación en dos pasos y respaldos para proteger la información de tu empresa.')),
+            (_('Monitoreo y soporte'), _('La vigilancia es automática y funciona todo el día. La ayuda la da una persona y se coordina contigo.')),
         ],
         'precio': {'etiqueta': _('Monitoreo con Sentinel XO desde'), 'pesos': SENTINEL_DESDE, 'unidad': _('CLP / mes'),
                    'nota': _('Vigilamos tus computadores y te avisamos cuando algo empieza a fallar. La administración de Microsoft 365, los respaldos y la mantención de hardware se cotizan según lo que necesites.')},
@@ -278,7 +278,7 @@ PRODUCTOS = {
         'features': [
             (_('Dashboard de ingresos y egresos'), _('Ve en un solo panel cuánto entra, cuánto sale y cómo cambia tu saldo mes a mes.')),
             (_('Categorización de movimientos'), _('Agrupa cada ingreso y egreso por categoría para saber dónde se va el dinero.')),
-            (_('Acceso seguro en la nube'), _('Disponible 24/7 desde el navegador, sin instalar nada.')),
+            (_('Acceso seguro en la nube'), _('Disponible a cualquier hora desde el navegador, sin instalar nada.')),
         ],
         'pasos': [
             (_('Crea tu cuenta'), _('Regístrate gratis en fintora.cl con tu correo.')),

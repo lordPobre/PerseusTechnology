@@ -71,8 +71,8 @@ msgstr "moves"
 msgid "tu empresa."
 msgstr "your business."
 
-msgid "Plataformas web, apps corporativas e infraestructura TI. Un solo equipo de ingeniería, desde el diagnóstico hasta el soporte 24/7."
-msgstr "Web platforms, business apps and IT infrastructure. One engineering team, from assessment to 24/7 support."
+msgid "Plataformas web, apps corporativas e infraestructura TI. Un solo equipo de ingeniería, desde el diagnóstico hasta el soporte."
+msgstr "Web platforms, business apps and IT infrastructure. One engineering team, from assessment to support."
 
 msgid "Agenda un diagnóstico"
 msgstr "Book an assessment"
@@ -131,8 +131,8 @@ msgstr "See the ecosystem"
 msgid "Consultoría e Infraestructura TI"
 msgstr "IT Consulting and Infrastructure"
 
-msgid "Estrategia cloud, Microsoft 365, bases de datos y seguridad alineada a ISO 27001, con monitoreo y soporte 24/7."
-msgstr "Cloud strategy, Microsoft 365, databases and ISO 27001-aligned security, with 24/7 monitoring and support."
+msgid "Estrategia cloud, Microsoft 365, bases de datos y buenas prácticas de seguridad, con monitoreo todo el día."
+msgstr "Cloud strategy, Microsoft 365, databases and good security practices, with all-day monitoring."
 
 msgid "Bases de datos"
 msgstr "Databases"
@@ -206,14 +206,14 @@ msgstr "Documentation"
 msgid "Te acompañamos en producción."
 msgstr "We stay with you in production."
 
-msgid "Desplegamos en tus servidores o en nuestra nube de alta disponibilidad, y nuestro equipo asume el monitoreo 24/7."
-msgstr "We deploy on your servers or on our high-availability cloud, and our team takes over 24/7 monitoring."
+msgid "Desplegamos en tus servidores o en nuestra nube de alta disponibilidad, y nuestro equipo asume el monitoreo."
+msgstr "We deploy on your servers or on our high-availability cloud, and our team takes over monitoring."
 
 msgid "Despliegue"
 msgstr "Deployment"
 
-msgid "Monitoreo 24/7"
-msgstr "24/7 monitoring"
+msgid "Monitoreo"
+msgstr "Monitoring"
 
 msgid "Mejora continua"
 msgstr "Continuous improvement"
@@ -545,9 +545,6 @@ msgstr "Data Subject Rights (ARCO)"
 msgid "El tratamiento de datos personales realizado por Perseus Technology se rige estrictamente por la <b class=\"text-white\">Ley 19.628</b> sobre Protección de la Vida Privada en Chile."
 msgstr "Personal data processing by Perseus Technology is strictly governed by Chile's <b class=\"text-white\">Law 19.628</b> on the Protection of Private Life."
 
-msgid "Nuestra infraestructura está alineada con los controles de la norma <b class=\"text-white\">ISO 27001</b>. Implementamos auditorías constantes para garantizar la confidencialidad."
-msgstr "Our infrastructure is aligned with <b class=\"text-white\">ISO 27001</b> controls. We run ongoing audits to guarantee confidentiality."
-
 msgid "Usted podrá ejercer en cualquier momento sus derechos de <b class=\"text-white\">Acceso, Rectificación, Cancelación y Oposición</b> enviando una solicitud a <u class=\"text-emerald-400\">privacidad@vcchile.cl</u>."
 msgstr "You may exercise your rights of <b class=\"text-white\">Access, Rectification, Cancellation and Objection</b> at any time by sending a request to <u class=\"text-emerald-400\">privacidad@vcchile.cl</u>."
 
@@ -725,8 +722,8 @@ msgstr "Infrastructure monitor. Click a node to simulate a failure."
 msgid "que no se detiene."
 msgstr "that never stops."
 
-msgid "Estrategia cloud, administración de Microsoft 365, bases de datos y seguridad de la información. Diseñamos, migramos y operamos tu infraestructura con soporte 24/7."
-msgstr "Cloud strategy, Microsoft 365 administration, databases and information security. We design, migrate and run your infrastructure with 24/7 support."
+msgid "Estrategia cloud, administración de Microsoft 365, bases de datos y seguridad de la información. Diseñamos, migramos y operamos tu infraestructura, con monitoreo todo el día y soporte coordinado contigo."
+msgstr "Cloud strategy, Microsoft 365 administration, databases and information security. We design, migrate and run your infrastructure, with all-day monitoring and support arranged with you."
 
 msgid "Agendar diagnóstico"
 msgstr "Book an assessment"
@@ -752,17 +749,14 @@ msgstr "Management of accounts, licenses, email and collaboration with clear sec
 msgid "Diseño, respaldo y optimización para que tus sistemas respondan bajo carga."
 msgstr "Design, backup and tuning so your systems hold up under load."
 
-msgid "Seguridad ISO 27001"
-msgstr "ISO 27001 security"
+msgid "Buenas prácticas de seguridad"
+msgstr "Good security practices"
 
-msgid "Controles y procesos alineados a la norma para proteger la información de tu empresa."
-msgstr "Controls and processes aligned with the standard to protect your company's information."
+msgid "Accesos por persona, verificación en dos pasos y respaldos para proteger la información de tu empresa."
+msgstr "Per-person access, two-step verification and backups to protect your company's information."
 
-msgid "Soporte 24/7"
-msgstr "24/7 support"
-
-msgid "Monitoreo proactivo e ingenieros disponibles para incidentes críticos."
-msgstr "Proactive monitoring and engineers on call for critical incidents."
+msgid "Monitoreo y soporte"
+msgstr "Monitoring and support"
 
 msgid "Planes desde"
 msgstr "Plans from"
@@ -842,8 +836,8 @@ msgstr "Group every income and expense by category to see where the money goes."
 msgid "Acceso seguro en la nube"
 msgstr "Secure cloud access"
 
-msgid "Disponible 24/7 desde el navegador, sin instalar nada."
-msgstr "Available 24/7 from your browser, nothing to install."
+msgid "Disponible a cualquier hora desde el navegador, sin instalar nada."
+msgstr "Available at any time from your browser, nothing to install."
 
 msgid "Crea tu cuenta"
 msgstr "Create your account"
@@ -905,8 +899,8 @@ msgstr "How Perseus Technology collects, uses and protects the personal data it 
 msgid "Explicamos qué datos recibimos a través de este sitio, para qué los usamos, con quién los compartimos y cómo puedes ejercer tus derechos."
 msgstr "What data we receive through this site, what we use it for, who we share it with and how you can exercise your rights."
 
-msgid "Última actualización: octubre de 2026"
-msgstr "Last updated: October 2026"
+msgid "Última actualización: diciembre de 2026"
+msgstr "Last updated: December 2026"
 
 msgid "Índice"
 msgstr "Contents"
@@ -992,8 +986,8 @@ msgstr "When we build or manage systems for a company, we process its data only 
 msgid "Fintora, nuestra app de finanzas personales, tiene su propia política de privacidad publicada en fintora.cl."
 msgstr "Fintora, our personal finance app, has its own privacy policy published at fintora.cl."
 
-msgid "Aplicamos medidas técnicas y organizativas alineadas con la norma ISO 27001: conexión cifrada (HTTPS), control de accesos por persona y respaldos periódicos."
-msgstr "We apply technical and organizational measures aligned with ISO 27001: encrypted connections (HTTPS), per-person access control and regular backups."
+msgid "Aplicamos medidas técnicas y organizativas para proteger tus datos: conexión cifrada (HTTPS), control de accesos por persona y respaldos periódicos."
+msgstr "We apply technical and organizational measures to protect your data: encrypted connections (HTTPS), per-person access control and regular backups."
 
 msgid "Conservamos los mensajes de contacto mientras sean necesarios para responder y dar seguimiento a tu solicitud, y luego los eliminamos."
 msgstr "We keep contact messages for as long as needed to reply to and follow up on your request, and then delete them."
@@ -1383,17 +1377,17 @@ msgstr "Shall we start with your computer?"
 msgid "Escribirnos"
 msgstr "Write to us"
 
-msgid "Video de Sentinel XO: 90 segundos, con música y sin voz"
-msgstr "Sentinel XO video: 90 seconds, with music and no voice-over"
+msgid "Video de Sentinel XO: 60 segundos, con música y sin voz"
+msgstr "Sentinel XO video: 60 seconds, with music and no voice-over"
 
 msgid "Ver el video"
 msgstr "Watch the video"
 
-msgid "90 segundos, con música y sin voz."
-msgstr "90 seconds, with music and no voice-over."
+msgid "60 segundos, con música y sin voz. Los datos son de ejemplo."
+msgstr "60 seconds, with music and no voice-over. The data shown is sample data."
 
-msgid "La ayuda de una persona, que aparece en el video, viene incluida en el plan Profesional. En el Básico se cotiza aparte."
-msgstr "The help from a person shown in the video is included in the Professional plan. In the Basic plan it is quoted separately."
+msgid "El mapa de la red es para empresas, en el plan Corporativo. La ayuda de una persona viene incluida en el plan Profesional; en el Básico se cotiza aparte."
+msgstr "The network map is for businesses, in the Corporate plan. Help from a person is included in the Professional plan; in the Basic plan it is quoted separately."
 
 msgid "Vigila que tu respaldo se esté haciendo"
 msgstr "Checks that your backup is actually running"
@@ -1787,3 +1781,9 @@ msgstr "Hello, I would like the Sentinel XO technical sheet."
 
 msgid "Encontré un problema de seguridad en Sentinel XO:"
 msgstr "I found a security problem in Sentinel XO:"
+
+msgid "Seguridad"
+msgstr "Security"
+
+msgid "Monitoreo automático"
+msgstr "Automatic monitoring"
