@@ -1,0 +1,129 @@
+{% extends 'core/base.html' %}
+{% load i18n perseus %}
+{% block title %}{% trans "Seguridad y datos de Sentinel XO" %} | Perseus Technology{% endblock %}
+{% block meta_description %}{% trans "Qué lee Sentinel XO de tu computador, qué no lee nunca, cuánto se guarda, quién lo recibe y qué necesita para funcionar." %}{% endblock %}
+{% block og_title %}{% trans "Seguridad y datos de Sentinel XO" %}{% endblock %}
+{% block og_description %}{% trans "Qué lee de tu computador, qué no lee nunca y quién lo recibe." %}{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Perseus Technology", "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}" },
+    { "@type": "ListItem", "position": 2, "name": "Sentinel XO", "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'sentinel' %}" },
+    { "@type": "ListItem", "position": 3, "name": "{% trans 'Seguridad y datos'|escapejs %}", "item": "{{ request.build_absolute_uri }}" }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+{# El formulario solo conserva el asunto de las cotizaciones: lo que se pide va también en el mensaje #}
+{% trans "Soporte: ficha técnica de Sentinel XO" as asunto_ficha %}{% trans "Hola, quiero la ficha técnica de Sentinel XO." as mensaje_ficha %}{% trans "Encontré un problema de seguridad en Sentinel XO:" as mensaje_falla %}
+<section class="relative overflow-hidden border-b border-white/[.07]">
+    <div class="pointer-events-none absolute right-[-10%] top-[-20%] h-[800px] w-[900px]" style="background:radial-gradient(closest-side, rgba(95,216,255,.1), transparent)"></div>
+    <div class="relative mx-auto grid max-w-site items-center gap-[clamp(40px,5vw,72px)] px-5 py-[clamp(48px,6vw,88px)] md:px-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+        <div class="flex min-w-0 flex-col gap-7">
+            <a href="{% url 'sentinel' %}" class="text-[15px] text-mute no-underline hover:text-bone">{% trans "Volver a Sentinel XO" %}</a>
+            <h1 class="m-0 max-w-[12ch] text-[clamp(48px,6.4vw,104px)] font-semibold leading-[.92] tracking-[-0.055em]">{% trans "Seguridad y datos" %}</h1>
+            <p class="m-0 max-w-[30ch] text-[clamp(20px,1.7vw,26px)] font-medium leading-snug tracking-[-0.015em]">{% trans "Antes de instalar algo en tu computador, conviene saber qué hace." %}</p>
+            <p class="m-0 max-w-[50ch] text-[17px] leading-relaxed text-body">{% trans "Aquí está qué lee Sentinel XO, qué no lee nunca, cuánto se guarda y qué empresas lo reciben." %}</p>
+            <nav class="flex flex-wrap gap-2.5" aria-label="{% trans 'En esta página' %}">
+                {% trans "Qué no lee" as n1 %}{% trans "Qué lee" as n2 %}{% trans "Cómo se cuida" as n3 %}{% trans "Quién lo recibe" as n4 %}{% trans "Qué necesita" as n5 %}
+                <a class="p-ancla" href="#no-lee">{{ n1 }}</a><a class="p-ancla" href="#lee">{{ n2 }}</a><a class="p-ancla" href="#cuidado">{{ n3 }}</a><a class="p-ancla" href="#terceros">{{ n4 }}</a><a class="p-ancla" href="#requisitos">{{ n5 }}</a>
+            </nav>
+        </div>
+        <div class="p-senti" data-estado="calma">
+            <div class="flex items-center gap-5">{% include 'core/partials/_yelmo.html' with grande=1 clase='h-[68px] w-[68px] flex-none' %}
+                <div><h2 class="m-0 text-[clamp(22px,1.8vw,27px)] font-semibold leading-tight tracking-[-0.03em]">{% trans "Esto sale de un computador cada 5 segundos" %}</h2></div></div>
+            <dl class="m-0 flex flex-col">
+                {% for k, v in d.lectura %}<div class="flex items-center justify-between gap-4 border-t border-white/[.08] py-[11px] text-[15.5px]"><dt class="text-mute">{{ k }}</dt><dd class="m-0 text-right tabular-nums text-bone">{{ v }}</dd></div>{% endfor %}
+            </dl>
+            <p class="m-0 text-[13.5px] leading-relaxed text-mute">{% trans "Ejemplo con datos inventados. Lo demás se lee menos seguido: está en la tabla de más abajo." %}</p>
+        </div>
+    </div>
+</section>
+
+<section id="no-lee" class="mx-auto max-w-site scroll-mt-20 px-5 py-[clamp(72px,8vw,112px)] md:px-14">
+    <h2 class="p-h2 max-w-[16ch] pb-[clamp(36px,4vw,64px)]">{% trans "Esto no lo lee nunca" %}</h2>
+    <dl class="m-0 grid gap-x-[clamp(40px,6vw,96px)] md:grid-cols-2">
+        {% for t, x in d.nunca %}
+        <div class="border-t border-white/[.12] py-[clamp(22px,2.2vw,32px)]">
+            <dt class="p-tachado">{{ t }}</dt>
+            <dd class="m-0 mt-3 max-w-[48ch] text-[17px] leading-relaxed text-body">{{ x }}</dd>
+        </div>
+        {% endfor %}
+    </dl>
+</section>
+
+<section class="rounded-t-[40px] bg-bone text-ink">
+    <div id="lee" class="mx-auto grid max-w-site scroll-mt-20 gap-12 px-5 pt-[clamp(72px,8vw,112px)] md:px-14 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
+        <div>
+            <h2 class="p-h2">{% trans "Lo que sí lee" %}</h2>
+            <p class="m-0 mt-6 max-w-[34ch] text-[17px] leading-relaxed text-[#3d3d39]">{% trans "El estado técnico del equipo, para notar a tiempo que algo está fallando. Sin internet, lo guarda hasta 7 días y lo envía al volver." %}</p>
+        </div>
+        <dl class="m-0 border-t border-ink/[.15]">
+            {% for t, x in d.frecuencias %}
+            <div class="grid gap-x-8 gap-y-1.5 border-b border-ink/[.15] py-5 sm:grid-cols-[190px_minmax(0,1fr)]">
+                <dt class="text-xl font-semibold tracking-[-0.02em]"><span class="font-normal text-[#5a5a55]">{% trans "Cada" %}</span> {{ t }}</dt>
+                <dd class="m-0 max-w-[58ch] text-base leading-relaxed text-[#3d3d39]">{{ x }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </div>
+
+    <div class="mx-auto max-w-site px-5 py-[clamp(72px,8vw,112px)] md:px-14">
+        <h2 class="m-0 max-w-[20ch] text-[clamp(32px,3.4vw,52px)] font-semibold leading-none tracking-[-0.045em]">{% trans "Los datos que hablan de personas" %}</h2>
+        <dl class="m-0 mt-10 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+            {% for t, x in d.personas %}
+            <div class="border-t-2 border-ink py-6"><dt class="text-xl font-semibold leading-tight tracking-[-0.02em]">{{ t }}</dt><dd class="m-0 mt-2.5 max-w-[44ch] text-base leading-relaxed text-[#3d3d39]">{{ x }}</dd></div>
+            {% endfor %}
+        </dl>
+        <p class="m-0 mt-4 max-w-[68ch] text-[17px] leading-relaxed text-[#3d3d39]">{% trans "Si lo contratas para tu empresa, cuéntales a quienes usan los equipos que están monitoreados y qué se revisa." %}</p>
+    </div>
+</section>
+
+<section id="cuidado" class="mx-auto max-w-site scroll-mt-20 px-5 py-[clamp(72px,8vw,112px)] md:px-14">
+    <h2 class="p-h2 max-w-[14ch]">{% trans "Cómo se cuida" %}</h2>
+    <ol class="p-camino mt-[clamp(36px,4vw,60px)]">
+        <li><b>{% trans "Tu computador" %}</b><span>{% trans "Envía por HTTPS, siempre de salida. No abre puertos ni permite manejarlo a distancia." %}</span></li>
+        <li><b>Cloudflare</b><span>{% trans "Recibe la conexión cifrada y la lleva a nuestro servidor por un túnel." %}</span></li>
+        <li><b>{% trans "Servidor de Sentinel XO" %}</b><span>{% trans "Guarda las lecturas y avisa. No tiene puertos abiertos a internet." %}</span></li>
+    </ol>
+    <dl class="m-0 mt-[clamp(36px,4vw,60px)] grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+        {% for t, x in d.cuidado %}<div class="border-t border-white/[.12] py-6"><dt class="text-xl font-medium tracking-[-0.01em]">{{ t }}</dt><dd class="m-0 mt-2 max-w-[44ch] text-base leading-relaxed text-body">{{ x }}</dd></div>{% endfor %}
+    </dl>
+</section>
+
+<section class="mx-auto grid max-w-site gap-x-[clamp(40px,6vw,96px)] gap-y-16 px-5 pb-[clamp(72px,8vw,112px)] md:px-14 lg:grid-cols-2">
+    <div>
+        <h2 class="m-0 text-[clamp(32px,3.4vw,52px)] font-semibold leading-none tracking-[-0.045em]">{% trans "Cuánto se guarda" %}</h2>
+        <dl class="m-0 mt-8">
+            {% for t, x in d.plazos %}<div class="grid gap-x-6 gap-y-1 border-t border-white/[.12] py-5 sm:grid-cols-[150px_minmax(0,1fr)]"><dt class="text-[17px] font-semibold leading-snug">{{ t }}</dt><dd class="m-0 text-base leading-relaxed text-body">{{ x }}</dd></div>{% endfor %}
+        </dl>
+    </div>
+    <div id="terceros" class="scroll-mt-24">
+        <h2 class="m-0 text-[clamp(32px,3.4vw,52px)] font-semibold leading-none tracking-[-0.045em]">{% trans "Quién más lo recibe" %}</h2>
+        <dl class="m-0 mt-8">
+            {% for t, x in d.terceros %}<div class="grid gap-x-6 gap-y-1 border-t border-white/[.12] py-5 sm:grid-cols-[150px_minmax(0,1fr)]"><dt class="text-[17px] font-semibold leading-snug">{{ t }}</dt><dd class="m-0 text-base leading-relaxed text-body">{{ x }}</dd></div>{% endfor %}
+        </dl>
+        <p class="m-0 mt-2 text-[15px] leading-relaxed text-mute">{% trans "Algunas guardan datos fuera de Chile. No vendemos tus datos ni los usamos para publicidad." %}</p>
+    </div>
+</section>
+
+<section id="requisitos" class="mx-auto max-w-site scroll-mt-20 px-5 pb-[clamp(72px,8vw,112px)] md:px-14">
+    <div class="grid gap-x-[clamp(40px,6vw,96px)] gap-y-10 rounded-[32px] border border-white/[.1] bg-white/[.03] p-[clamp(24px,4vw,56px)] lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+        <div class="flex flex-col items-start gap-6">
+            <h2 class="m-0 text-[clamp(32px,3.4vw,52px)] font-semibold leading-none tracking-[-0.045em]">{% trans "Para tu área de informática" %}</h2>
+            <p class="m-0 max-w-[38ch] text-[17px] leading-relaxed text-body">{% trans "La ficha técnica completa trae puertos, permisos, cómo instalarlo en varios equipos y qué queda en cada uno. Te la enviamos por correo." %}</p>
+            <a href="{% url 'contacto' %}?asunto={{ asunto_ficha|urlencode }}&amp;mensaje={{ mensaje_ficha|urlencode }}" class="p-btn p-btn-lg">{% trans "Pedir la ficha técnica" %}<span class="p-btn-dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        </div>
+        <dl class="m-0">
+            {% for t, x in d.requisitos %}<div class="grid gap-x-6 gap-y-1 border-t border-white/[.12] py-5 sm:grid-cols-[150px_minmax(0,1fr)]{% if forloop.first %} lg:border-t-0 lg:pt-0{% endif %}"><dt class="text-[17px] font-semibold leading-snug">{{ t }}</dt><dd class="m-0 text-base leading-relaxed text-body [overflow-wrap:anywhere]">{{ x }}</dd></div>{% endfor %}
+        </dl>
+    </div>
+    <p class="m-0 mt-8 max-w-[76ch] text-[15px] leading-relaxed text-mute">{% trans "Actualizado el" %} {{ d.fecha }}. {% trans "El compromiso formal está en los" %} <a href="{{ terminos }}">{% trans "términos de uso" %}</a>. {% trans "¿Encontraste un problema de seguridad?" %} <a href="{% url 'contacto' %}?asunto={% trans 'Soporte: problema de seguridad en Sentinel XO'|urlencode %}&amp;mensaje={{ mensaje_falla|urlencode }}">{% trans "Escríbenos" %}</a>.</p>
+</section>
+{% endblock %}

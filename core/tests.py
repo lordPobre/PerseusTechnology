@@ -16,7 +16,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils.translation import activate
 
-from .contenido import SENTINEL
+from .contenido import SENTINEL, SENTINEL_TERMINOS
 from .models import Contacto
 from .seguridad import SAL_FORMULARIO, ip_cliente, sello_tiempo
 from .templatetags.perseus import pesos
@@ -98,7 +98,7 @@ class ContactoTests(TestCase):
 
 class PaginasTests(TestCase):
     def test_paginas_principales(self):
-        for nombre in ('home', 'web', 'apps', 'fintora', 'consultoria', 'sentinel', 'precios', 'nosotros', 'contacto', 'blog', 'ayuda', 'privacidad'):
+        for nombre in ('home', 'web', 'apps', 'fintora', 'consultoria', 'sentinel', 'sentinel_seguridad', 'precios', 'nosotros', 'contacto', 'blog', 'ayuda', 'privacidad'):
             with self.subTest(nombre=nombre):
                 self.assertEqual(self.client.get(reverse(nombre), secure=True).status_code, 200)
 
@@ -194,6 +194,43 @@ class PlanesSentinelTests(TestCase):
             self.assertEqual(len(bloques), 2, ruta)
             for b in bloques:
                 json.loads(b)
+
+
+class SeguridadSentinelTests(TestCase):
+    """/sentinel-xo/seguridad/ promete cosas: tiene que decir lo mismo que los términos y no contar de más."""
+
+    def setUp(self):
+        activate('es')
+        self.addCleanup(activate, 'es')
+        self.html = self.client.get(reverse('sentinel_seguridad'), secure=True).content.decode()
+
+    def test_dice_lo_mismo_que_los_terminos(self):
+        for dato in ('30 días', '90 días', '13 meses', 'dentro de 30 días', 'hasta 7 días', 'TCP 443', 'sentinel.perseustechnology.dev',
+                     'Cloudflare', 'Resend', 'Anthropic', 'Telegram', 'Sentry', 'Microsoft 365', SENTINEL_TERMINOS):
+            self.assertIn(dato, self.html)
+
+    def test_no_promete_certificaciones_ni_publica_detalles_de_instalacion(self):
+        texto = self.html.lower()
+        for prohibido in ('27001', '24/7', '/silent', '/token', 'sha-256', 'smartscreen', 'firma de código', 'programdata', 'pawnio'):
+            self.assertNotIn(prohibido, texto)
+
+    def test_la_ficha_se_pide_por_el_formulario_como_soporte(self):
+        self.assertIn('?asunto=' + quote('Soporte: ficha técnica de Sentinel XO') + '&amp;mensaje=' + quote('Hola, quiero la ficha técnica de Sentinel XO.'), self.html)
+        r = self.client.get(reverse('contacto'), {'asunto': 'Soporte: ficha', 'mensaje': 'Hola, quiero la ficha técnica'}, secure=True)
+        self.assertContains(r, 'mensaje="Hola, quiero la ficha técnica"')
+
+    def test_se_llega_desde_sentinel_privacidad_y_el_mapa_del_sitio(self):
+        url = reverse('sentinel_seguridad')
+        for nombre in ('sentinel', 'privacidad'):
+            self.assertContains(self.client.get(reverse(nombre), secure=True), 'href="%s"' % url)
+        self.assertContains(self.client.get('/sitemap.xml', secure=True), url)
+
+    def test_en_ingles_no_queda_espanol(self):
+        html = self.client.get('/en/sentinel-xo/seguridad/', secure=True).content.decode()
+        self.assertIn('It never reads this', html)
+        self.assertIn('28 December 2026', html)
+        for resto in ('Quién', 'Cuánto', 'Tus archivos', 'días', 'computador', 'Respaldos'):
+            self.assertNotIn(resto, html)
 
 
 class IpClienteTests(TestCase):

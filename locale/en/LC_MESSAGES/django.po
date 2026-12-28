@@ -1397,3 +1397,393 @@ msgstr "The help from a person shown in the video is included in the Professiona
 
 msgid "Vigila que tu respaldo se esté haciendo"
 msgstr "Checks that your backup is actually running"
+
+msgid "1 hora"
+msgstr "1 hour"
+
+msgid "1 minuto"
+msgstr "1 minute"
+
+msgid "13 meses"
+msgstr "13 months"
+
+msgid "2 minutos"
+msgstr "2 minutes"
+
+msgid "24 horas"
+msgstr "24 hours"
+
+msgid "28 de diciembre de 2026"
+msgstr "28 December 2026"
+
+msgid "30 días"
+msgstr "30 days"
+
+msgid "30 segundos"
+msgstr "30 seconds"
+
+msgid "5 minutos"
+msgstr "5 minutes"
+
+msgid "5 segundos"
+msgstr "5 seconds"
+
+msgid "6 horas"
+msgstr "6 hours"
+
+msgid "61 % de 16 GB"
+msgstr "61% of 16 GB"
+
+msgid "84 % lleno"
+msgstr "84% full"
+
+msgid "90 días"
+msgstr "90 days"
+
+msgid "Actualizaciones firmadas"
+msgstr "Signed updates"
+
+msgid "Actualizado el"
+msgstr "Updated on"
+
+msgid "Administrador del equipo, solo para instalar y desinstalar."
+msgstr "Administrator on the computer, only to install and uninstall."
+
+msgid "Al terminar"
+msgstr "When you leave"
+
+msgid "Algunas guardan datos fuera de Chile. No vendemos tus datos ni los usamos para publicidad."
+msgstr "Some of them store data outside Chile. We don't sell your data or use it for advertising."
+
+msgid "Antes de instalar algo en tu computador, conviene saber qué hace."
+msgstr "Before you install something on your computer, it helps to know what it does."
+
+msgid "Aparatos en la red, si lo autorizas"
+msgstr "Devices on your network, if you authorise it"
+
+msgid "Aquí está qué lee Sentinel XO, qué no lee nunca, cuánto se guarda y qué empresas lo reciben."
+msgstr "Here is what Sentinel XO reads, what it never reads, how long it is kept and which companies receive it."
+
+msgid "Avisos urgentes a nuestro equipo: qué cliente, qué equipo y qué pasa."
+msgstr "Urgent alerts to our team: which client, which computer and what is happening."
+
+msgid "Cada"
+msgstr "Every"
+
+msgid "Cada cliente ve solo lo suyo"
+msgstr "Each client sees only their own"
+
+msgid "Cada equipo tiene su llave"
+msgstr "Every computer has its own key"
+
+msgid "Con AES-256, antes de salir del servidor."
+msgstr "With AES-256, before they leave the server."
+
+msgid "Copias de respaldo. Van cifradas y esas empresas no pueden abrirlas."
+msgstr "Backup copies. They are encrypted and those companies cannot open them."
+
+msgid "Cuentas con permiso de administrador, programas que parten solos, tareas programadas, firewall, y nombre y seguridad del Wi-Fi."
+msgstr "Accounts with administrator rights, programs that start on their own, scheduled tasks, firewall, and Wi-Fi name and security."
+
+msgid "Cuentas de Windows"
+msgstr "Windows accounts"
+
+msgid "Cuánto se guarda"
+msgstr "How long it is kept"
+
+msgid "Cómo se cuida"
+msgstr "How it is protected"
+
+msgid "Dirección en tu red"
+msgstr "Address on your network"
+
+msgid "Disco C:"
+msgstr "Drive C:"
+
+msgid "Ejemplo con datos inventados. Lo demás se lee menos seguido: está en la tabla de más abajo."
+msgstr "Example with made-up data. Everything else is read less often: see the table below."
+
+msgid "El compromiso formal está en los"
+msgstr "The formal commitment is in the"
+
+msgid "El envío de los correos."
+msgstr "Sending the emails."
+
+msgid "El estado técnico del equipo, para notar a tiempo que algo está fallando. Sin internet, lo guarda hasta 7 días y lo envía al volver."
+msgstr "The technical state of the computer, to notice in time that something is failing. Without internet it keeps up to 7 days and sends them once it is back."
+
+msgid "El nombre aparece en la lista de administradores, en los programas que alguien instaló solo para sí y cuando confirma un mensaje nuestro."
+msgstr "The name appears in the list of administrators, in programs someone installed only for themselves and when they confirm one of our messages."
+
+msgid "El programa rechaza cualquier versión que no venga firmada por nosotros."
+msgstr "The program rejects any version that isn't signed by us."
+
+msgid "El responsable de cada equipo"
+msgstr "The person in charge of each computer"
+
+msgid "Eliminamos tus datos, o te los entregamos, dentro de 30 días."
+msgstr "We delete your data, or hand it over to you, within 30 days."
+
+msgid "En esta página"
+msgstr "On this page"
+
+msgid "Encendido hace"
+msgstr "Running for"
+
+msgid "Entrada en dos pasos"
+msgstr "Two-step sign-in"
+
+msgid "Envía por HTTPS, siempre de salida. No abre puertos ni permite manejarlo a distancia."
+msgstr "Sends over HTTPS, always outbound. It opens no ports and doesn't allow remote control."
+
+msgid "Escríbenos"
+msgstr "Write to us"
+
+msgid "Esto no lo lee nunca"
+msgstr "It never reads this"
+
+msgid "Esto sale de un computador cada 5 segundos"
+msgstr "This leaves a computer every 5 seconds"
+
+msgid "Guarda las lecturas y avisa. No tiene puertos abiertos a internet."
+msgstr "Stores the readings and sends the alerts. It has no ports open to the internet."
+
+msgid "Horas de encendido"
+msgstr "Hours switched on"
+
+msgid "Impresoras: estado, tinta o tóner y cantidad de páginas. No lee qué se imprime ni quién."
+msgstr "Printers: status, ink or toner and page count. It doesn't read what is printed or by whom."
+
+msgid "Incidentes, reportes e inventario."
+msgstr "Incidents, reports and inventory."
+
+msgid "Inteligencia artificial que explica los problemas. Puedes pedir que no se use con tus datos."
+msgstr "Artificial intelligence that explains problems. You can ask us not to use it with your data."
+
+msgid "La conexión segura entre tu computador, el panel y nuestro servidor."
+msgstr "The secure connection between your computer, the dashboard and our server."
+
+msgid "La ficha técnica completa trae puertos, permisos, cómo instalarlo en varios equipos y qué queda en cada uno. Te la enviamos por correo."
+msgstr "The full technical sheet covers ports, permissions, how to install it on several computers and what stays on each one. We send it to you by email."
+
+msgid "Las lecturas detalladas."
+msgstr "Detailed readings."
+
+msgid "Lo que sí lee"
+msgstr "What it does read"
+
+msgid "Lo que visitas"
+msgstr "The sites you visit"
+
+msgid "Los datos que hablan de personas"
+msgstr "Data that is about people"
+
+msgid "Los programas de alto consumo y los movimientos de la red."
+msgstr "High-usage programs and network changes."
+
+msgid "Marca, modelo, número de serie y componentes."
+msgstr "Brand, model, serial number and components."
+
+msgid "Memoria"
+msgstr "Memory"
+
+msgid "Microsoft 365, si lo conectas"
+msgstr "Microsoft 365, if you connect it"
+
+msgid "Mientras seas cliente"
+msgstr "While you are a client"
+
+msgid "No abre documentos, fotos ni planillas. De una carpeta de respaldo solo mira la fecha, el tamaño y cuántos archivos hay."
+msgstr "It doesn't open documents, photos or spreadsheets. In a backup folder it only checks the date, the size and how many files there are."
+
+msgid "No lee lo que escribes ni lo que te escriben."
+msgstr "It doesn't read what you write or what people write to you."
+
+msgid "No los enciende ni los escucha."
+msgstr "It doesn't switch them on or listen to them."
+
+msgid "No mira tu historial ni tu tráfico de internet."
+msgstr "It doesn't look at your history or your internet traffic."
+
+msgid "No registra el teclado ni guarda contraseñas."
+msgstr "It doesn't log your keyboard or store passwords."
+
+msgid "No toma capturas ni la graba."
+msgstr "It doesn't take screenshots or record it."
+
+msgid "Nombre del equipo"
+msgstr "Computer name"
+
+msgid "Nombre y consumo de los programas que usan muchos recursos de forma continua. Se puede desactivar."
+msgstr "Name and usage of programs that use a lot of resources continuously. It can be turned off."
+
+msgid "Nombre, correo y lo que hace dentro."
+msgstr "Name, email and what they do inside."
+
+msgid "Nombre, marca y dirección de cada uno. No qué hacen ni qué visitan. Viene apagado."
+msgstr "Name, brand and address of each one. Not what they do or visit. It is off by default."
+
+msgid "Nos avisan si el propio sistema falla. Sin correos, claves ni enlaces de acceso."
+msgstr "They tell us if the system itself fails. Without emails, passwords or access links."
+
+msgid "Obligatoria para nuestros técnicos. Tú la activas cuando quieras."
+msgstr "Required for our technicians. You can turn it on whenever you like."
+
+msgid "Para retirarlo"
+msgstr "To remove it"
+
+msgid "Para tu área de informática"
+msgstr "For your IT team"
+
+msgid "Pedir la ficha técnica"
+msgstr "Request the technical sheet"
+
+msgid "Permisos"
+msgstr "Permissions"
+
+msgid "Procesador"
+msgstr "Processor"
+
+msgid "Programas instalados, con su versión y fabricante."
+msgstr "Installed programs, with version and publisher."
+
+msgid "Quien entra al panel"
+msgstr "Whoever uses the dashboard"
+
+msgid "Quién entró al panel, cuándo y qué cambió."
+msgstr "Who signed in to the dashboard, when and what they changed."
+
+msgid "Quién lo recibe"
+msgstr "Who receives it"
+
+msgid "Quién más lo recibe"
+msgstr "Who else receives it"
+
+msgid "Qué lee"
+msgstr "What it reads"
+
+msgid "Qué lee Sentinel XO de tu computador, qué no lee nunca, cuánto se guarda, quién lo recibe y qué necesita para funcionar."
+msgstr "What Sentinel XO reads from your computer, what it never reads, how long it is kept, who receives it and what it needs to run."
+
+msgid "Qué lee de tu computador, qué no lee nunca y quién lo recibe."
+msgstr "What it reads from your computer, what it never reads and who receives it."
+
+msgid "Qué necesita"
+msgstr "What it needs"
+
+msgid "Qué no lee"
+msgstr "What it never reads"
+
+msgid "Recibe la conexión cifrada y la lleva a nuestro servidor por un túnel."
+msgstr "Receives the encrypted connection and carries it to our server through a tunnel."
+
+msgid "Red"
+msgstr "Network"
+
+msgid "Respaldos cifrados"
+msgstr "Encrypted backups"
+
+msgid "Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev. No hay que abrir nada en el router."
+msgstr "Outbound HTTPS, TCP port 443, to sentinel.perseustechnology.dev. Nothing to open on the router."
+
+msgid "Salud de los discos y la batería, antivirus, actualizaciones de Windows y cifrado del disco. La fecha del último respaldo, si se vigila."
+msgstr "Disk and battery health, antivirus, Windows updates and disk encryption. The date of the last backup, if it is monitored."
+
+msgid "Se desinstala desde Configuración de Windows, como cualquier programa."
+msgstr "Uninstall it from Windows Settings, like any other program."
+
+msgid "Seguridad y datos"
+msgstr "Security and data"
+
+msgid "Seguridad y datos de Sentinel XO"
+msgstr "Sentinel XO security and data"
+
+msgid "Servidor de Sentinel XO"
+msgstr "Sentinel XO server"
+
+msgid "Si lo contratas para tu empresa, cuéntales a quienes usan los equipos que están monitoreados y qué se revisa."
+msgstr "If you hire it for your company, tell the people who use the computers that they are monitored and what is checked."
+
+msgid "Si responde el router. Servicios y equipos de red, solo si se acuerda vigilarlos."
+msgstr "Whether the router responds. Services and network devices, only if we agree to monitor them."
+
+msgid "Si un computador se pierde, se anula la suya sin afectar a los demás."
+msgstr "If a computer is lost, its key is cancelled without affecting the others."
+
+msgid "Si usas Sentinel XO, aquí está qué datos lee, cuánto se guardan y quién los recibe:"
+msgstr "If you use Sentinel XO, here is what data it reads, how long it is kept and who receives it:"
+
+msgid "Sistema"
+msgstr "System"
+
+msgid "Solo si conectas tu cuenta."
+msgstr "Only if you connect your account."
+
+msgid "Son del equipo. No miden el trabajo de nadie y no deben usarse para eso."
+msgstr "They belong to the computer. They don't measure anyone's work and must not be used for that."
+
+msgid "Soporte: ficha técnica de Sentinel XO"
+msgstr "Support: Sentinel XO technical sheet"
+
+msgid "Soporte: problema de seguridad en Sentinel XO"
+msgstr "Support: security issue in Sentinel XO"
+
+msgid "Temperatura"
+msgstr "Temperature"
+
+msgid "Todo está cerrado por defecto y se comprueba en cada página."
+msgstr "Everything is closed by default and checked on every page."
+
+msgid "Todo queda anotado"
+msgstr "Everything is logged"
+
+msgid "Tu computador"
+msgstr "Your computer"
+
+msgid "Tu cámara y micrófono"
+msgstr "Your camera and microphone"
+
+msgid "Tu pantalla"
+msgstr "Your screen"
+
+msgid "Tus archivos"
+msgstr "Your files"
+
+msgid "Tus claves"
+msgstr "Your passwords"
+
+msgid "Tus correos y chats"
+msgstr "Your emails and chats"
+
+msgid "Un nombre para el inventario, si decides anotarlo."
+msgstr "A name for the inventory, if you choose to add it."
+
+msgid "Un resumen por día de cada equipo, para comparar un mes con el del año anterior."
+msgstr "One summary per day for each computer, to compare a month with the same month last year."
+
+msgid "Uso de procesador, memoria, discos, tarjeta de video y red. Temperaturas, tiempo encendido y direcciones del equipo en la red."
+msgstr "Processor, memory, disk, graphics card and network usage. Temperatures, uptime and the computer's addresses on the network."
+
+msgid "Usuarios, licencias e inicios de sesión, con fecha, dirección y país, para avisar de un acceso extraño."
+msgstr "Users, licences and sign-ins, with date, address and country, to warn you about a strange access."
+
+msgid "Ver qué datos lee y quién los recibe"
+msgstr "See what it reads and who receives it"
+
+msgid "Volver a Sentinel XO"
+msgstr "Back to Sentinel XO"
+
+msgid "Windows 10 u 11. Un servidor lo revisamos antes contigo. No hay versión para Mac ni celulares."
+msgstr "Windows 10 or 11. We review servers with you first. There is no version for Mac or phones."
+
+msgid "términos de uso"
+msgstr "terms of use"
+
+msgid "¿Encontraste un problema de seguridad?"
+msgstr "Did you find a security problem?"
+
+msgid "Hola, quiero la ficha técnica de Sentinel XO."
+msgstr "Hello, I would like the Sentinel XO technical sheet."
+
+msgid "Encontré un problema de seguridad en Sentinel XO:"
+msgstr "I found a security problem in Sentinel XO:"

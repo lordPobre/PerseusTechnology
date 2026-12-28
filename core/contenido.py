@@ -112,6 +112,74 @@ SENTINEL = {
         (_('¿Qué pasa si quiero terminar el servicio?'), _('Avisas con 30 días de anticipación, desinstalamos el programa y eliminamos tus datos, o te los entregamos si los pides.')),
     ],
 }
+# Página /sentinel-xo/seguridad/. TODO lo que dice aquí es una promesa: tiene que calzar con los términos de uso
+# (sentinel.perseustechnology.dev/terminos/) y con lo que hace el agente. Si cambia uno, se cambian los tres.
+SENTINEL_TERMINOS = 'https://sentinel.perseustechnology.dev/terminos/'
+SENTINEL_DATOS = {
+    'fecha': _('28 de diciembre de 2026'),
+    # Datos inventados. Son los campos que manda el agente en cada lectura.
+    'lectura': [
+        (_('Nombre del equipo'), 'PC-OFICINA'), ('Windows', '11'), (_('Procesador'), '14 %'), (_('Memoria'), _('61 % de 16 GB')),
+        (_('Disco C:'), _('84 % lleno')), (_('Temperatura'), '54 °C'), (_('Dirección en tu red'), '192.168.1.14'), (_('Encendido hace'), '6 h 12 min'),
+    ],
+    'nunca': [
+        (_('Tus archivos'), _('No abre documentos, fotos ni planillas. De una carpeta de respaldo solo mira la fecha, el tamaño y cuántos archivos hay.')),
+        (_('Tus correos y chats'), _('No lee lo que escribes ni lo que te escriben.')),
+        (_('Tus claves'), _('No registra el teclado ni guarda contraseñas.')),
+        (_('Tu pantalla'), _('No toma capturas ni la graba.')),
+        (_('Tu cámara y micrófono'), _('No los enciende ni los escucha.')),
+        (_('Lo que visitas'), _('No mira tu historial ni tu tráfico de internet.')),
+    ],
+    'frecuencias': [
+        (_('5 segundos'), _('Uso de procesador, memoria, discos, tarjeta de video y red. Temperaturas, tiempo encendido y direcciones del equipo en la red.')),
+        (_('30 segundos'), _('Nombre y consumo de los programas que usan muchos recursos de forma continua. Se puede desactivar.')),
+        (_('1 minuto'), _('Si responde el router. Servicios y equipos de red, solo si se acuerda vigilarlos.')),
+        (_('2 minutos'), _('Impresoras: estado, tinta o tóner y cantidad de páginas. No lee qué se imprime ni quién.')),
+        (_('5 minutos'), _('Cuentas con permiso de administrador, programas que parten solos, tareas programadas, firewall, y nombre y seguridad del Wi-Fi.')),
+        (_('1 hora'), _('Salud de los discos y la batería, antivirus, actualizaciones de Windows y cifrado del disco. La fecha del último respaldo, si se vigila.')),
+        (_('6 horas'), _('Programas instalados, con su versión y fabricante.')),
+        (_('24 horas'), _('Marca, modelo, número de serie y componentes.')),
+    ],
+    'personas': [
+        (_('Cuentas de Windows'), _('El nombre aparece en la lista de administradores, en los programas que alguien instaló solo para sí y cuando confirma un mensaje nuestro.')),
+        (_('Horas de encendido'), _('Son del equipo. No miden el trabajo de nadie y no deben usarse para eso.')),
+        (_('Quien entra al panel'), _('Nombre, correo y lo que hace dentro.')),
+        (_('El responsable de cada equipo'), _('Un nombre para el inventario, si decides anotarlo.')),
+        (_('Microsoft 365, si lo conectas'), _('Usuarios, licencias e inicios de sesión, con fecha, dirección y país, para avisar de un acceso extraño.')),
+        (_('Aparatos en la red, si lo autorizas'), _('Nombre, marca y dirección de cada uno. No qué hacen ni qué visitan. Viene apagado.')),
+    ],
+    'cuidado': [
+        (_('Cada equipo tiene su llave'), _('Si un computador se pierde, se anula la suya sin afectar a los demás.')),
+        (_('Cada cliente ve solo lo suyo'), _('Todo está cerrado por defecto y se comprueba en cada página.')),
+        (_('Entrada en dos pasos'), _('Obligatoria para nuestros técnicos. Tú la activas cuando quieras.')),
+        (_('Respaldos cifrados'), _('Con AES-256, antes de salir del servidor.')),
+        (_('Actualizaciones firmadas'), _('El programa rechaza cualquier versión que no venga firmada por nosotros.')),
+        (_('Todo queda anotado'), _('Quién entró al panel, cuándo y qué cambió.')),
+    ],
+    'plazos': [
+        (_('30 días'), _('Las lecturas detalladas.')),
+        (_('90 días'), _('Los programas de alto consumo y los movimientos de la red.')),
+        (_('13 meses'), _('Un resumen por día de cada equipo, para comparar un mes con el del año anterior.')),
+        (_('Mientras seas cliente'), _('Incidentes, reportes e inventario.')),
+        (_('Al terminar'), _('Eliminamos tus datos, o te los entregamos, dentro de 30 días.')),
+    ],
+    'terceros': [
+        ('Cloudflare', _('La conexión segura entre tu computador, el panel y nuestro servidor.')),
+        ('Resend', _('El envío de los correos.')),
+        ('OneDrive, Google Drive', _('Copias de respaldo. Van cifradas y esas empresas no pueden abrirlas.')),
+        ('Anthropic', _('Inteligencia artificial que explica los problemas. Puedes pedir que no se use con tus datos.')),
+        ('Telegram', _('Avisos urgentes a nuestro equipo: qué cliente, qué equipo y qué pasa.')),
+        ('Sentry, Healthchecks.io', _('Nos avisan si el propio sistema falla. Sin correos, claves ni enlaces de acceso.')),
+        ('Microsoft 365', _('Solo si conectas tu cuenta.')),
+    ],
+    'requisitos': [
+        (_('Sistema'), _('Windows 10 u 11. Un servidor lo revisamos antes contigo. No hay versión para Mac ni celulares.')),
+        (_('Permisos'), _('Administrador del equipo, solo para instalar y desinstalar.')),
+        (_('Red'), _('Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev. No hay que abrir nada en el router.')),
+        (_('Para retirarlo'), _('Se desinstala desde Configuración de Windows, como cualquier programa.')),
+    ],
+}
+
 SENTINEL_DESDE = min(p['precio'] for g in ('personas', 'empresas') for p in SENTINEL[g]['planes'] if p['precio'])
 
 DIVISIONES = {

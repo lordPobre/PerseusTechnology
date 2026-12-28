@@ -148,6 +148,22 @@ body > header { view-transition-name: site-header; }
 @keyframes pYelmoRespira { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 @keyframes pYelmoLate { 0%, 34%, 100% { opacity: 1; } 12% { opacity: .25; } 24% { opacity: 1; } 30% { opacity: .4; } }
 
+/* Sentinel XO, seguridad y datos: lo que nunca se lee va tachado, y el camino de una lectura */
+.p-ancla { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: #dcdcd5; font-size: 15px; text-decoration: none; }
+.p-ancla:hover { border-color: rgba(255,255,255,.34); color: var(--bone); }
+.p-tachado { font-size: clamp(30px, 3.5vw, 54px); font-weight: 600; line-height: 1.05; letter-spacing: -.045em; text-decoration: line-through; text-decoration-color: var(--acid); text-decoration-thickness: .075em; }
+.p-camino { list-style: none; padding: 0; display: grid; gap: 14px; }
+.p-camino li { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: clamp(20px, 2vw, 28px); border-radius: 24px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+.p-camino b { font-size: clamp(20px, 1.7vw, 25px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.p-camino span { font-size: 16px; line-height: 1.6; color: var(--body); }
+.p-camino li + li { margin-top: 26px; }
+.p-camino li + li::before { content: ""; position: absolute; left: 34px; top: -41px; width: 2px; height: 41px; background: var(--acid); }
+@media (min-width: 900px) {
+  .p-camino { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px); }
+  .p-camino li + li { margin-top: 0; }
+  .p-camino li + li::before { left: auto; right: 100%; top: 38px; width: clamp(36px, 4vw, 64px); height: 2px; }
+}
+
 /* Revelado al scroll (lo activa site.js) */
 .p-reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .p-reveal.is-in { opacity: 1; transform: none; }

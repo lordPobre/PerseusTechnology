@@ -115,6 +115,7 @@
             <dl class="m-0 mt-8">
                 {% for t, d in s.no_hace %}<div class="border-t border-ink/[.15] py-5"><dt class="text-xl font-medium tracking-[-0.01em]">{{ t }}</dt><dd class="m-0 mt-1.5 max-w-[52ch] text-base leading-relaxed text-[#3d3d39]">{{ d }}</dd></div>{% endfor %}
             </dl>
+            <a href="{% url 'sentinel_seguridad' %}" class="mt-2 inline-flex min-h-[48px] items-center rounded-full bg-ink px-6 text-base font-semibold text-acid no-underline hover:text-acid">{% trans "Ver qué datos lee y quién los recibe" %}</a>
         </div>
     </div>
 

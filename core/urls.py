@@ -9,6 +9,7 @@ urlpatterns = [
     path('apps/fintora/', views.fintora, name='fintora'),
     path('consultoria/', views.pagina_consultoria, name='consultoria'),
     path('sentinel-xo/', views.sentinel_xo, name='sentinel'),
+    path('sentinel-xo/seguridad/', views.sentinel_seguridad, name='sentinel_seguridad'),
     path('precios/', views.pagina_precios, name='precios'),
     path('nosotros/', views.nosotros, name='nosotros'),
     path('contacto/', views.contacto, name='contacto'),
