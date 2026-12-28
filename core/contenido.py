@@ -133,13 +133,14 @@ SENTINEL_DATOS = {
     'frecuencias': [
         (_('5 segundos'), _('Uso de procesador, memoria, discos, tarjeta de video y red. Temperaturas, tiempo encendido y direcciones del equipo en la red.')),
         (_('30 segundos'), _('Nombre y consumo de los programas que usan muchos recursos de forma continua. Se puede desactivar.')),
-        (_('1 minuto'), _('Si responde el router. Servicios y equipos de red, solo si se acuerda vigilarlos.')),
+        (_('1 minuto'), _('Si responde el router y si el equipo va por cable o Wi-Fi. Servicios y equipos de red, solo si se acuerda vigilarlos.')),
         (_('2 minutos'), _('Impresoras: estado, tinta o tóner y cantidad de páginas. No lee qué se imprime ni quién.')),
         (_('5 minutos'), _('Cuentas con permiso de administrador, programas que parten solos, tareas programadas, firewall, y nombre y seguridad del Wi-Fi.')),
         (_('1 hora'), _('Salud de los discos y la batería, antivirus, actualizaciones de Windows y cifrado del disco. La fecha del último respaldo, si se vigila.')),
         (_('6 horas'), _('Programas instalados, con su versión y fabricante.')),
         (_('24 horas'), _('Marca, modelo, número de serie y componentes.')),
     ],
+    'a_pedido': (_('Cuando se pide'), _('La velocidad de internet. Baja y sube datos de prueba durante unos 15 segundos. Puede quedar diaria o semanal si lo acuerdas.')),
     'personas': [
         (_('Cuentas de Windows'), _('El nombre aparece en la lista de administradores, en los programas que alguien instaló solo para sí y cuando confirma un mensaje nuestro.')),
         (_('Horas de encendido'), _('Son del equipo. No miden el trabajo de nadie y no deben usarse para eso.')),
@@ -158,13 +159,13 @@ SENTINEL_DATOS = {
     ],
     'plazos': [
         (_('30 días'), _('Las lecturas detalladas.')),
-        (_('90 días'), _('Los programas de alto consumo y los movimientos de la red.')),
+        (_('90 días'), _('Los programas de alto consumo, los movimientos de la red y las mediciones de velocidad.')),
         (_('13 meses'), _('Un resumen por día de cada equipo, para comparar un mes con el del año anterior.')),
         (_('Mientras seas cliente'), _('Incidentes, reportes e inventario.')),
         (_('Al terminar'), _('Eliminamos tus datos, o te los entregamos, dentro de 30 días.')),
     ],
     'terceros': [
-        ('Cloudflare', _('La conexión segura entre tu computador, el panel y nuestro servidor.')),
+        ('Cloudflare', _('La conexión segura entre tu computador, el panel y nuestro servidor, y el punto donde se mide la velocidad.')),
         ('Resend', _('El envío de los correos.')),
         ('OneDrive, Google Drive', _('Copias de respaldo. Van cifradas y esas empresas no pueden abrirlas.')),
         ('Anthropic', _('Inteligencia artificial que explica los problemas. Puedes pedir que no se use con tus datos.')),
@@ -175,7 +176,7 @@ SENTINEL_DATOS = {
     'requisitos': [
         (_('Sistema'), _('Windows 10 u 11. Un servidor lo revisamos antes contigo. No hay versión para Mac ni celulares.')),
         (_('Permisos'), _('Administrador del equipo, solo para instalar y desinstalar.')),
-        (_('Red'), _('Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev. No hay que abrir nada en el router.')),
+        (_('Red'), _('Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev y, para medir la velocidad, a velocidad.perseustechnology.dev. No hay que abrir nada en el router.')),
         (_('Para retirarlo'), _('Se desinstala desde Configuración de Windows, como cualquier programa.')),
     ],
 }

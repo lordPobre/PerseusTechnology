@@ -1554,8 +1554,8 @@ msgstr "Incidents, reports and inventory."
 msgid "Inteligencia artificial que explica los problemas. Puedes pedir que no se use con tus datos."
 msgstr "Artificial intelligence that explains problems. You can ask us not to use it with your data."
 
-msgid "La conexión segura entre tu computador, el panel y nuestro servidor."
-msgstr "The secure connection between your computer, the dashboard and our server."
+msgid "La conexión segura entre tu computador, el panel y nuestro servidor, y el punto donde se mide la velocidad."
+msgstr "The secure connection between your computer, the dashboard and our server, and the point used to measure speed."
 
 msgid "La ficha técnica completa trae puertos, permisos, cómo instalarlo en varios equipos y qué queda en cada uno. Te la enviamos por correo."
 msgstr "The full technical sheet covers ports, permissions, how to install it on several computers and what stays on each one. We send it to you by email."
@@ -1572,8 +1572,14 @@ msgstr "The sites you visit"
 msgid "Los datos que hablan de personas"
 msgstr "Data that is about people"
 
-msgid "Los programas de alto consumo y los movimientos de la red."
-msgstr "High-usage programs and network changes."
+msgid "Los programas de alto consumo, los movimientos de la red y las mediciones de velocidad."
+msgstr "High-usage programs, network changes and speed tests."
+
+msgid "Cuando se pide"
+msgstr "On request"
+
+msgid "La velocidad de internet. Baja y sube datos de prueba durante unos 15 segundos. Puede quedar diaria o semanal si lo acuerdas."
+msgstr "Internet speed. It downloads and uploads test data for about 15 seconds. It can run daily or weekly if you agree to it."
 
 msgid "Marca, modelo, número de serie y componentes."
 msgstr "Brand, model, serial number and components."
@@ -1677,8 +1683,8 @@ msgstr "Network"
 msgid "Respaldos cifrados"
 msgstr "Encrypted backups"
 
-msgid "Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev. No hay que abrir nada en el router."
-msgstr "Outbound HTTPS, TCP port 443, to sentinel.perseustechnology.dev. Nothing to open on the router."
+msgid "Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev y, para medir la velocidad, a velocidad.perseustechnology.dev. No hay que abrir nada en el router."
+msgstr "Outbound HTTPS, TCP port 443, to sentinel.perseustechnology.dev and, for the speed test, to velocidad.perseustechnology.dev. Nothing to open on the router."
 
 msgid "Salud de los discos y la batería, antivirus, actualizaciones de Windows y cifrado del disco. La fecha del último respaldo, si se vigila."
 msgstr "Disk and battery health, antivirus, Windows updates and disk encryption. The date of the last backup, if it is monitored."
@@ -1698,8 +1704,8 @@ msgstr "Sentinel XO server"
 msgid "Si lo contratas para tu empresa, cuéntales a quienes usan los equipos que están monitoreados y qué se revisa."
 msgstr "If you hire it for your company, tell the people who use the computers that they are monitored and what is checked."
 
-msgid "Si responde el router. Servicios y equipos de red, solo si se acuerda vigilarlos."
-msgstr "Whether the router responds. Services and network devices, only if we agree to monitor them."
+msgid "Si responde el router y si el equipo va por cable o Wi-Fi. Servicios y equipos de red, solo si se acuerda vigilarlos."
+msgstr "Whether the router responds and whether the computer is on cable or Wi-Fi. Services and network devices, only if we agree to monitor them."
 
 msgid "Si un computador se pierde, se anula la suya sin afectar a los demás."
 msgstr "If a computer is lost, its key is cancelled without affecting the others."

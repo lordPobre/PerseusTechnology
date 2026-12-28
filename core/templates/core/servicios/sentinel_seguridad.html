@@ -71,6 +71,10 @@
                 <dd class="m-0 max-w-[58ch] text-base leading-relaxed text-[#3d3d39]">{{ x }}</dd>
             </div>
             {% endfor %}
+            {% with p=d.a_pedido %}<div class="grid gap-x-8 gap-y-1.5 border-b border-ink/[.15] py-5 sm:grid-cols-[190px_minmax(0,1fr)]">
+                <dt class="text-xl font-semibold tracking-[-0.02em]">{{ p.0 }}</dt>
+                <dd class="m-0 max-w-[58ch] text-base leading-relaxed text-[#3d3d39]">{{ p.1 }}</dd>
+            </div>{% endwith %}
         </dl>
     </div>
 
