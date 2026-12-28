@@ -1539,9 +1539,6 @@ msgstr "Two-step sign-in"
 msgid "Envía por HTTPS, siempre de salida. No abre puertos ni permite manejarlo a distancia."
 msgstr "Sends over HTTPS, always outbound. It opens no ports and doesn't allow remote control."
 
-msgid "Escríbenos"
-msgstr "Write to us"
-
 msgid "Esto no lo lee nunca"
 msgstr "It never reads this"
 
