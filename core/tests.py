@@ -201,6 +201,17 @@ class PlanesSentinelTests(TestCase):
         self.assertIn('What it doesn', html)
         self.assertNotIn('Lo que no hace', html)
 
+    def test_la_portada_de_sentinel_dice_el_precio_completo(self):
+        """«Desde» y el monto van juntos, con la instalación a la vista. En inglés dice CLP: «$9,990» solo se leería como dólares."""
+        for ruta, partes in (('/sentinel-xo/', ('<span>Desde</span> <b>$9.990</b> <span>al mes</span>', 'Instalación aparte: $25.000.')),
+                             ('/en/sentinel-xo/', ('<span>From</span> <b>$9,990</b> <span>CLP a month</span>', 'Installation is separate: $25,000 CLP.'))):
+            portada = re.search(r'<section class="p-xo".*?</section>', self.client.get(ruta, secure=True).content.decode(), re.S).group()
+            for parte in partes:
+                self.assertIn(parte, portada)
+            for estado in ('calma', 'atencion', 'critico'):
+                foto = re.search(r'data-%s="([^"]+)"' % estado, portada).group(1)
+                self.assertEqual(self.client.get(foto, secure=True).status_code, 200, foto)
+
     def test_datos_para_buscadores_son_json_valido(self):
         for ruta in ('/sentinel-xo/', '/precios/', '/en/sentinel-xo/', '/en/precios/'):
             html = self.client.get(ruta, secure=True).content.decode()

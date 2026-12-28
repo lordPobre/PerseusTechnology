@@ -1304,6 +1304,15 @@ msgstr "Request this plan"
 msgid "Instalación:"
 msgstr "Installation:"
 
+msgid "Desde"
+msgstr "From"
+
+msgid "al mes"
+msgstr "CLP a month"
+
+msgid "Un computador, IVA incluido. Instalación aparte: %(precio)s."
+msgstr "One computer, VAT included. Installation is separate: %(precio)s CLP."
+
 msgid "por una sola vez."
 msgstr "one-time fee."
 

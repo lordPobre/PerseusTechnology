@@ -45,38 +45,39 @@
 {% endblock %}
 
 {% block content %}
-<section class="relative overflow-hidden border-b border-white/[.07]">
-    <div class="pointer-events-none absolute right-[-10%] top-[-20%] h-[800px] w-[900px]" style="background:radial-gradient(closest-side, rgba(95,216,255,.1), transparent)"></div>
-    <div class="relative mx-auto grid max-w-site items-center gap-[clamp(40px,5vw,72px)] px-5 py-[clamp(48px,6vw,88px)] md:px-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
-        <div class="flex min-w-0 flex-col gap-7">
-            <a href="{% url 'consultoria' %}" class="font-mono text-xs text-mute no-underline hover:text-bone">{% trans "Consultoría TI" %} / Sentinel XO</a>
-            <h1 class="m-0 text-[clamp(52px,7vw,112px)] font-semibold leading-[.9] tracking-[-0.06em]">Sentinel XO</h1>
-            <p class="m-0 max-w-[26ch] text-[clamp(22px,2vw,30px)] font-medium leading-tight tracking-[-0.02em]">{% trans "Vigila tus computadores y te avisa cuando algo empieza a fallar." %}</p>
-            <p class="m-0 max-w-[46ch] text-[17px] leading-relaxed text-body">{% trans "Un disco que se gasta o un antivirus apagado no hacen ruido. Sentinel XO los revisa todo el día y te lo cuenta en palabras simples." %}</p>
-            <div class="flex flex-wrap items-baseline gap-2.5 border-t border-white/[.08] pt-6"><span class="text-mute">{% trans "desde" %}</span><span class="text-5xl font-semibold tracking-[-0.05em]">{{ desde|pesos }}</span><span class="text-mute">{% trans "CLP / mes" %}</span></div>
-            <div class="flex flex-wrap gap-3">
-                <a href="#planes" class="p-btn p-btn-lg">{% trans "Ver los planes" %}<span class="p-btn-dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></span></a>
-                <a href="{% url 'contacto' %}?asunto={% trans 'Soporte: consulta por Sentinel XO'|urlencode %}" class="p-btn-ghost">{% trans "Hacer una pregunta" %}</a>
-            </div>
+<section class="p-xo" data-estado="calma" x-data="{ i: 0, estados: ['calma', 'atencion', 'critico'] }" :data-estado="estados[i]">
+    <div class="p-xo-yelmo" aria-hidden="true">
+        <canvas id="yelmo" data-calma="{% static 'core/img/sentinel-yelmo-calma.webp' %}" data-atencion="{% static 'core/img/sentinel-yelmo-atencion.webp' %}" data-critico="{% static 'core/img/sentinel-yelmo-critico.webp' %}"></canvas>
+        <noscript><img src="{% static 'core/img/sentinel-yelmo-calma.webp' %}" alt=""></noscript>
+    </div>
+    <div class="p-xo-texto">
+        <h1 class="p-xo-letra"><span class="sr-only">Sentinel XO</span>{% include 'core/partials/_letra_sentinel.html' with clase='' %}</h1>
+        <p class="p-xo-frase">{% trans "Vigila tus computadores y te avisa cuando algo empieza a fallar." %}</p>
+        <p class="p-xo-detalle">{% trans "Un disco que se gasta o un antivirus apagado no hacen ruido. Sentinel XO los revisa todo el día y te lo cuenta en palabras simples." %}</p>
+        <div class="p-xo-precio">
+            <p><span>{% trans "Desde" %}</span> <b>{{ desde|pesos }}</b> <span>{% trans "al mes" %}</span></p>
+            <small>{% blocktrans with precio=s.personas.instalacion|pesos %}Un computador, IVA incluido. Instalación aparte: {{ precio }}.{% endblocktrans %}</small>
         </div>
+        <div class="flex flex-wrap gap-3">
+            <a href="#planes" class="p-btn p-btn-lg">{% trans "Ver los planes" %}<span class="p-btn-dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></span></a>
+            <a href="{% url 'contacto' %}?asunto={% trans 'Soporte: consulta por Sentinel XO'|urlencode %}" class="p-btn-ghost">{% trans "Hacer una pregunta" %}</a>
+        </div>
+    </div>
 
-        <div class="p-senti" data-estado="calma" x-data="{ i: 0, estados: ['calma', 'atencion', 'critico'] }" :data-estado="estados[i]">
-            <div class="flex justify-center pb-2 pt-4">{% include 'core/partials/_yelmo.html' with grande=1 clase='h-[clamp(120px,16vw,190px)] w-[clamp(120px,16vw,190px)]' %}</div>
-            <div class="grid" aria-live="polite">
-                {% for e in s.ejemplo %}
-                <div class="p-senti-caso" x-show="i === {{ forloop.counter0 }}" {% if not forloop.first %}style="display:none"{% endif %}>
-                    <h2 class="m-0 text-[clamp(26px,2.2vw,32px)] font-semibold leading-tight tracking-[-0.03em]">{{ e.titulo }}</h2>
-                    <p class="m-0 text-[16px] leading-relaxed text-body">{{ e.texto }}</p>
-                    <dl class="m-0 mt-1 flex flex-col">
-                        {% for k, v, nivel in e.filas %}<div class="flex items-center justify-between gap-4 border-t border-white/[.08] py-3 text-[15px]"><dt class="text-mute">{{ k }}</dt><dd class="p-senti-{{ nivel }} m-0">{{ v }}</dd></div>{% endfor %}
-                    </dl>
-                </div>
-                {% endfor %}
+    <div class="p-xo-aviso">
+        <div class="p-xo-elige">
+            <div class="p-seg" role="group" aria-label="{% trans 'Ejemplos de aviso' %}">
+                {% for e in s.ejemplo %}<button type="button"{% if forloop.first %} class="on"{% endif %} :class="{ on: i === {{ forloop.counter0 }} }" :aria-pressed="i === {{ forloop.counter0 }}" @click="i = {{ forloop.counter0 }}">{{ e.boton }}</button>{% endfor %}
             </div>
-            <div class="p-seg mt-1 w-full" role="group" aria-label="{% trans 'Ejemplos de aviso' %}">
-                {% for e in s.ejemplo %}<button type="button" class="flex-1{% if forloop.first %} on{% endif %}" :class="{ on: i === {{ forloop.counter0 }} }" :aria-pressed="i === {{ forloop.counter0 }}" @click="i = {{ forloop.counter0 }}">{{ e.boton }}</button>{% endfor %}
+            <small>{% trans "Ejemplo con datos inventados. Toca un estado para ver el aviso." %}</small>
+        </div>
+        <div class="p-xo-casos" aria-live="polite">
+            {% for e in s.ejemplo %}
+            <div class="p-xo-caso" x-show="i === {{ forloop.counter0 }}"{% if not forloop.first %} style="display:none"{% endif %}>
+                <div><h2>{{ e.titulo }}</h2><p>{{ e.texto }}</p></div>
+                <dl>{% for k, v, nivel in e.filas %}<div><dt>{{ k }}</dt><dd class="p-senti-{{ nivel }}">{{ v }}</dd></div>{% endfor %}</dl>
             </div>
-            <p class="m-0 text-center text-[13px] text-mute">{% trans "Ejemplo con datos inventados. Toca un estado para ver el aviso." %}</p>
+            {% endfor %}
         </div>
     </div>
 </section>
@@ -153,3 +154,4 @@
 
 <div class="pt-[clamp(48px,6vw,80px)]">{% trans "¿Partimos con tu computador?" as cierre_t %}{% trans "Escribirnos" as cierre_b %}{% trans "Soporte: consulta por Sentinel XO" as cierre_a %}{% include 'core/partials/_cierre.html' with titulo=cierre_t boton=cierre_b asunto=cierre_a %}</div>
 {% endblock %}
+{% block extra_js %}<script src="{% static 'core/js/sentinel-yelmo.js' %}" defer></script>{% endblock %}

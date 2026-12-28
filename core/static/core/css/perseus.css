@@ -126,12 +126,47 @@ body > header { view-transition-name: site-header; }
 @supports (grid-template-rows: subgrid) { .p-plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 20px; } }
 .p-plan.is-top { border-color: rgba(198,255,61,.55); background: rgba(198,255,61,.045); }
 
-/* Sentinel XO: el yelmo y el aviso de ejemplo. La visera cambia de color con el estado */
+/* Portada de Sentinel XO: el yelmo en 3D (sentinel-yelmo.js), el precio y el aviso de ejemplo. La visera cambia de color con el estado */
+.p-xo { --luz: #5fd8ff; --lado: max(56px, calc((100vw - 1440px) / 2 + 56px)); position: relative; display: flex; flex-direction: column; min-height: min(calc(100svh - 69px), 900px); overflow: hidden; background: #05070b; border-bottom: 1px solid rgba(255,255,255,.07); }
+.p-xo[data-estado="atencion"] { --luz: #ffb547; }
+.p-xo[data-estado="critico"] { --luz: #ff5c75; }
+.p-xo-yelmo { position: absolute; top: 0; right: 0; bottom: 0; width: min(64vw, 1240px); -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 34%); mask-image: linear-gradient(to right, transparent 4%, #000 34%); }
+.p-xo-yelmo canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; }
+.p-xo-yelmo canvas.listo { opacity: 1; }
+.p-xo-yelmo img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 42%; }   /* equipos que no pueden dibujar el 3D */
+.p-xo.sin-3d canvas { display: none; }
+.p-xo-texto { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 100%; padding: clamp(32px, 4.4vh, 56px) var(--lado); }
+.p-xo-letra { width: min(100%, clamp(280px, 36vw, 620px)); margin: 0; line-height: 0; }
+.p-xo-letra svg { display: block; width: 100%; height: auto; }
+.p-xo-frase { max-width: 24ch; margin: clamp(30px, 5.4vh, 60px) 0 0; font-size: clamp(25px, 2.35vw, 40px); font-weight: 500; line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; }
+.p-xo-detalle { max-width: 51ch; text-wrap: balance; margin: clamp(16px, 2.4vh, 24px) 0 0; font-size: 17px; line-height: 1.65; color: var(--body); }
+.p-xo-precio { margin: clamp(28px, 5.2vh, 60px) 0 clamp(22px, 2.9vh, 32px); }
+.p-xo-precio p { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 8px 16px; margin: 0; font-size: clamp(23px, 2.1vw, 34px); font-weight: 500; line-height: 1; letter-spacing: -.025em; }
+.p-xo-precio p span:first-child { grid-column: 1 / -1; }
+.p-xo-precio b { margin-left: -.03em; font-size: clamp(66px, 6.1vw, 104px); font-weight: 600; line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.p-xo-precio small { display: block; margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--body); }
+.p-xo-aviso { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px clamp(32px, 4vw, 64px); align-items: center; padding: 20px var(--lado) 22px; border-top: 1px solid rgba(255,255,255,.1); background: rgba(5,7,11,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.p-xo-elige small { display: block; margin-top: 10px; padding-left: 4px; font-size: 13px; color: var(--mute); }
+.p-xo-elige .p-seg button { padding: 0 16px; font-size: 14.5px; }
+.p-xo-elige .p-seg button.on { background: var(--luz); color: #05070b; }
+.p-xo-casos { display: grid; }
+.p-xo-caso { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px clamp(28px, 3vw, 56px); align-items: center; }
+.p-xo-caso h2 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.p-xo-caso p { margin: 5px 0 0; font-size: 15px; line-height: 1.5; color: var(--body); }
+.p-xo-caso dl { display: flex; gap: clamp(22px, 2.4vw, 40px); margin: 0; }
+.p-xo-caso dt { font-size: 13.5px; color: var(--mute); }
+.p-xo-caso dd { margin: 5px 0 0; font-size: 16px; font-weight: 500; white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1279px) { .p-xo-detalle { max-width: 38ch; } .p-xo-yelmo { right: -7vw; } }
+@media (max-width: 1023px) {
+  .p-xo { --lado: 56px; min-height: 0; }
+  .p-xo-yelmo { left: 0; bottom: auto; width: 100%; height: clamp(300px, 74vw, 460px); -webkit-mask-image: linear-gradient(to bottom, #000 48%, transparent 86%); mask-image: linear-gradient(to bottom, #000 48%, transparent 86%); }
+  .p-xo-texto { padding-top: clamp(262px, 66vw, 410px); padding-bottom: 36px; }
+  .p-xo-aviso { grid-template-columns: minmax(0, 1fr); }
+  .p-xo-elige .p-seg { display: flex; max-width: 480px; } .p-xo-elige .p-seg button { flex: 1 1 auto; padding: 0 8px; font-size: clamp(12.5px, 3.7vw, 14.5px); white-space: nowrap; }
+}
+@media (max-width: 767px) { .p-xo { --lado: 20px; } .p-xo-caso { grid-template-columns: minmax(0, 1fr); } .p-xo-caso dl { justify-content: space-between; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); } }
+/* Tarjeta con el ejemplo de una lectura, en la página de seguridad */
 .p-senti { --luz: #5fd8ff; display: flex; flex-direction: column; gap: 22px; min-width: 0; padding: clamp(22px, 2.4vw, 32px); border-radius: 32px; border: 1px solid rgba(255,255,255,.1); background: rgba(10,14,20,.72); }
-.p-senti[data-estado="atencion"] { --luz: #ffb547; }
-.p-senti[data-estado="critico"] { --luz: #ff5c75; }
-.p-senti-caso { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 12px; }
-.p-senti .p-seg button { padding: 0 10px; font-size: 14px; }
 .p-senti-ok { color: var(--bone); }
 .p-senti-warn { color: #ffb547; font-weight: 600; }
 .p-senti-crit { color: #ff7f92; font-weight: 600; }
