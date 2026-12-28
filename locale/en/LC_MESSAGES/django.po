@@ -1383,7 +1383,7 @@ msgstr "How to get started"
 msgid "¿Partimos con tu computador?"
 msgstr "Shall we start with your computer?"
 
-msgid "Escribirnos"
+msgid "Escríbenos"
 msgstr "Write to us"
 
 msgid "Video de Sentinel XO: 60 segundos, con música y sin voz"
