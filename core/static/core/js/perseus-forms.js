@@ -253,7 +253,7 @@
     }
     syncAside() {
       const t = this.t, s = this.s;
-      const row = (k, v) => '<div style="display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid rgba(10,10,10,.12)"><span style="font-size:12px;color:#5a5a55">' + k + '</span><span style="font-size:15px;line-height:1.4;' + (v ? '' : 'color:#9a9a93') + '">' + (v ? esc(v) : t.empty) + '</span></div>';
+      const row = (k, v) => '<div style="display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid rgba(10,10,10,.12)"><span style="font-size:12px;color:#5a5a55">' + k + '</span><span style="font-size:15px;line-height:1.4;' + (v ? '' : 'color:#6a6a64') + '">' + (v ? esc(v) : t.empty) + '</span></div>';
       this.aside.innerHTML = '<span style="font-family:' + MONO + ';font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4d6b00">' + t.sum + '</span>' +
         '<div style="display:flex;flex-direction:column;border-top:1px solid rgba(10,10,10,.12)">' +
         row(t.need, this.quoteSubject || Array.from(s.needs).join(', ')) +

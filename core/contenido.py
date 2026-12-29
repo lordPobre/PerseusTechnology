@@ -176,7 +176,7 @@ SENTINEL_DATOS = {
     'requisitos': [
         (_('Sistema'), _('Windows 10 u 11. Un servidor lo revisamos antes contigo. No hay versión para Mac ni celulares.')),
         (_('Permisos'), _('Administrador del equipo, solo para instalar y desinstalar.')),
-        (_('Red'), _('Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev y, para medir la velocidad, a velocidad.perseustechnology.dev. No hay que abrir nada en el router.')),
+        (_('Red'), _('Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev. Para medir la velocidad, también a speed.cloudflare.com y a velocidad.perseustechnology.dev. No hay que abrir nada en el router.')),
         (_('Para retirarlo'), _('Se desinstala desde Configuración de Windows, como cualquier programa.')),
     ],
 }

@@ -244,7 +244,7 @@ class SeguridadSentinelTests(TestCase):
 
     def test_dice_lo_mismo_que_los_terminos(self):
         for dato in ('30 días', '90 días', '13 meses', 'dentro de 30 días', 'hasta 7 días', 'TCP 443', 'sentinel.perseustechnology.dev',
-                     'velocidad.perseustechnology.dev', 'mediciones de velocidad', 'Cuando se pide',
+                     'speed.cloudflare.com', 'velocidad.perseustechnology.dev', 'mediciones de velocidad', 'Cuando se pide',
                      'Cloudflare', 'Resend', 'Anthropic', 'Telegram', 'Sentry', 'Microsoft 365', SENTINEL_TERMINOS):
             self.assertIn(dato, self.html)
 

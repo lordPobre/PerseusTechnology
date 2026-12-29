@@ -1689,8 +1689,8 @@ msgstr "Network"
 msgid "Respaldos cifrados"
 msgstr "Encrypted backups"
 
-msgid "Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev y, para medir la velocidad, a velocidad.perseustechnology.dev. No hay que abrir nada en el router."
-msgstr "Outbound HTTPS, TCP port 443, to sentinel.perseustechnology.dev and, for the speed test, to velocidad.perseustechnology.dev. Nothing to open on the router."
+msgid "Salida HTTPS, puerto TCP 443, a sentinel.perseustechnology.dev. Para medir la velocidad, también a speed.cloudflare.com y a velocidad.perseustechnology.dev. No hay que abrir nada en el router."
+msgstr "Outbound HTTPS, TCP port 443, to sentinel.perseustechnology.dev. For the speed test, also to speed.cloudflare.com and velocidad.perseustechnology.dev. Nothing to open on the router."
 
 msgid "Salud de los discos y la batería, antivirus, actualizaciones de Windows y cifrado del disco. La fecha del último respaldo, si se vigila."
 msgstr "Disk and battery health, antivirus, Windows updates and disk encryption. The date of the last backup, if it is monitored."
