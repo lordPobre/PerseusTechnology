@@ -175,6 +175,7 @@ python manage.py compilemessages
 | `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Sí | Cuenta de Zoho que envía los correos del formulario |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Sí | Imágenes administradas desde el admin |
 | `ADMIN_URL` | No | Ruta del admin |
+| `SENTINEL_REVIEWS_KEY` | No | Clave con que Sentinel XO manda las opiniones que se muestran en `/sentinel-xo/`. La misma que `PERSEUS_REVIEWS_KEY` en su `.env`. Sin ella, la sección no recibe nada |
 | `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` | No | Listas separadas por comas |
 | `CSP_ENFORCE` | No | `True` para que la CSP bloquee en vez de solo reportar |
 | `CLIENT_IP_HEADER` | No | Cabecera con la IP real del visitante: `HTTP_X_REAL_IP` por defecto, `HTTP_CF_CONNECTING_IP` con Cloudflare |

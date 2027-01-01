@@ -48,6 +48,9 @@ CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS', [
 # Ruta del admin configurable: el repo es público, así que la ruta no es secreta.
 ADMIN_URL = os.getenv('ADMIN_URL', 'perseus-access-x1/').strip('/') + '/'
 
+# Clave con que Sentinel XO firma las opiniones que manda (core/opiniones.py). La misma que PERSEUS_REVIEWS_KEY en su .env.
+SENTINEL_REVIEWS_KEY = os.getenv('SENTINEL_REVIEWS_KEY', '').strip()
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',

@@ -14,6 +14,7 @@ from django.views.decorators.http import require_http_methods
 from .contenido import DIVISIONES, PRODUCTOS, COTIZADOR, PRIVACIDAD_EMAIL, SENTINEL, SENTINEL_DATOS, SENTINEL_DESDE, SENTINEL_TERMINOS
 from .forms import ContactoForm
 from .models import Post, Categoria, Proyecto, Tecnologia, Contacto
+from .opiniones import para_mostrar
 from .seguridad import ip_cliente, supera_limite
 
 logger = logging.getLogger('core.contacto')
@@ -64,7 +65,7 @@ def fintora(request):
 
 
 def sentinel_xo(request):
-    return render(request, 'core/servicios/sentinel.html', {'s': SENTINEL, 'desde': SENTINEL_DESDE})
+    return render(request, 'core/servicios/sentinel.html', {'s': SENTINEL, 'desde': SENTINEL_DESDE, 'opiniones': para_mostrar()})
 
 
 def sentinel_seguridad(request):

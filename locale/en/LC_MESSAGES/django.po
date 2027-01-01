@@ -899,8 +899,8 @@ msgstr "How Perseus Technology collects, uses and protects the personal data it 
 msgid "Explicamos qué datos recibimos a través de este sitio, para qué los usamos, con quién los compartimos y cómo puedes ejercer tus derechos."
 msgstr "What data we receive through this site, what we use it for, who we share it with and how you can exercise your rights."
 
-msgid "Última actualización: diciembre de 2026"
-msgstr "Last updated: December 2026"
+msgid "Última actualización: enero de 2027"
+msgstr "Last updated: January 2027"
 
 msgid "Índice"
 msgstr "Contents"
@@ -1799,3 +1799,25 @@ msgstr "Security"
 
 msgid "Monitoreo automático"
 msgstr "Automatic monitoring"
+
+# Opiniones de clientes de Sentinel XO (core/opiniones.py)
+msgid "Lo que dice quien lo usa"
+msgstr "What someone who uses it says"
+
+msgid "Lo que dicen quienes lo usan"
+msgstr "What the people who use it say"
+
+msgid "Cliente desde"
+msgstr "Client since"
+
+msgid "La escribió en su panel de Sentinel XO y autorizó publicarla."
+msgstr "Written in their Sentinel XO panel, in Spanish, and published with their permission."
+
+msgid "Las escribieron en su panel de Sentinel XO y autorizaron publicarlas. Nosotros elegimos cuáles se muestran."
+msgstr "Written in their Sentinel XO panels, in Spanish, and published with their permission. We choose which ones appear here."
+
+msgid "Opiniones de clientes:"
+msgstr "Client reviews:"
+
+msgid "lo que un cliente de Sentinel XO escribió en su panel y autorizó a mostrar aquí, con la firma que eligió. Se quita cuando él lo pide."
+msgstr "what a Sentinel XO client wrote in their panel and allowed us to show here, signed as they chose. We remove it when they ask."

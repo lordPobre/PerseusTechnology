@@ -221,3 +221,16 @@ body > header { view-transition-name: site-header; }
 @keyframes pIntroWord { to { opacity: 1; transform: none; } }
 .p-loader { flex: none; }
 button[aria-busy="true"] { cursor: progress; }
+
+/* Opiniones de clientes de Sentinel XO: la primera grande, las otras dos abajo */
+.p-op-tit { max-width: 16ch; text-wrap: balance; }
+.p-op { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(40px, 6vw, 96px); margin-top: clamp(48px, 5vw, 80px); }
+.p-op figure { margin: 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.16); }
+.p-op blockquote { margin: 0; max-width: 34ch; font-size: clamp(21px, 1.9vw, 27px); font-weight: 500; line-height: 1.34; letter-spacing: -.015em; text-wrap: pretty; overflow-wrap: anywhere; }
+.p-op figcaption { margin-top: 20px; font-size: 16px; line-height: 24px; color: var(--body); }
+.p-op b { font-weight: 600; color: var(--bone); }
+.p-op figure:first-child { grid-column: 1 / -1; padding-top: clamp(28px, 2.6vw, 40px); }
+.p-op figure:first-child blockquote { max-width: 24ch; font-size: clamp(32px, 4.2vw, 64px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.p-op figure:first-child figcaption { margin-top: clamp(24px, 2.2vw, 36px); font-size: 17px; line-height: 26px; }
+.p-op-nota { margin: clamp(32px, 3vw, 48px) 0 0; max-width: 64ch; font-size: 15px; line-height: 24px; color: #9a9a93; }
+@media (max-width: 760px) { .p-op { grid-template-columns: minmax(0, 1fr); } }

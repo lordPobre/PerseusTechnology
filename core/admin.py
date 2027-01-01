@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Categoria, Post, Contacto, ImagenSitio, Tecnologia, Proyecto, ProyectoResultado, ProyectoImagen
+from .models import Categoria, Post, Contacto, ImagenSitio, Tecnologia, Proyecto, ProyectoResultado, ProyectoImagen, Opinion
 
 
 def _thumb(img, h=40):
@@ -100,3 +100,13 @@ class ProyectoAdmin(admin.ModelAdmin):
 
 admin.site.site_header = 'Perseus Technology'
 admin.site.site_title = 'Perseus admin'
+
+
+@admin.register(Opinion)
+class OpinionAdmin(admin.ModelAdmin):
+    """Llegan desde Sentinel XO. Lo normal es quitarlas allá; esto es para cuando Sentinel no está."""
+    list_display = ('firma', 'texto', 'mostrada')
+    readonly_fields = ('id', 'texto', 'firma', 'desde', 'mostrada')
+
+    def has_add_permission(self, request):
+        return False  # nadie más que el cliente escribe su opinión

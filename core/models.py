@@ -157,3 +157,23 @@ class ProyectoImagen(models.Model):
 
     class Meta:
         ordering = ['orden']
+
+
+class Opinion(models.Model):
+    """
+    Lo que un cliente de Sentinel XO autorizó a mostrar. Lo escribe él en su panel y llega firmado desde Sentinel
+    (core/opiniones.py): aquí no se crean ni se editan, solo se pueden quitar.
+    """
+    id = models.UUIDField(primary_key=True, editable=False)
+    texto = models.TextField('opinión')
+    firma = models.CharField(max_length=300)
+    desde = models.DateField('cliente desde', null=True, blank=True)
+    mostrada = models.DateTimeField('en la página desde', default=timezone.now)
+
+    class Meta:
+        ordering = ['-mostrada']
+        verbose_name = 'opinión de Sentinel XO'
+        verbose_name_plural = 'opiniones de Sentinel XO'
+
+    def __str__(self):
+        return self.firma

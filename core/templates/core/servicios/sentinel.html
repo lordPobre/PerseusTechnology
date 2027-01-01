@@ -101,6 +101,8 @@
     </figure>
 </section>
 
+{% if opiniones %}{% include 'core/partials/_opiniones.html' %}{% endif %}
+
 <section id="planes" class="mx-auto max-w-site scroll-mt-20 px-5 py-[clamp(72px,8vw,112px)] md:px-14">
     <h2 class="p-h2 max-w-[16ch] pb-10">{% trans "Planes y precios" %}</h2>
     {% include 'core/partials/_planes_sentinel.html' %}

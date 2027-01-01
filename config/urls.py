@@ -5,6 +5,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.contrib.sitemaps.views import sitemap
 from django.http import HttpResponse
 from django.views.decorators.cache import cache_control
+from core.opiniones import recibir as recibir_opinion
 from core.sitemaps import StaticViewSitemap, BlogSitemap, ProyectoSitemap
 
 sitemaps = {
@@ -32,6 +33,7 @@ urlpatterns = [
     path('sitemap.xml', cache_control(max_age=3600, s_maxage=3600, public=True)(sitemap), {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('robots.txt', robots_txt),
     path('i18n/', include('django.conf.urls.i18n')),
+    path('api/opiniones/', recibir_opinion, name='api_opiniones'),
 ]
 
 urlpatterns += i18n_patterns(

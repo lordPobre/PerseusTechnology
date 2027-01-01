@@ -3,6 +3,8 @@
     python manage.py collectstatic --noinput   # con DEBUG=False las plantillas usan el manifest
     python manage.py test
 """
+import hashlib
+import hmac
 import json
 import re
 import time
@@ -18,7 +20,7 @@ from django.urls import reverse
 from django.utils.translation import activate
 
 from .contenido import SENTINEL, SENTINEL_TERMINOS
-from .models import Contacto
+from .models import Contacto, Opinion
 from .seguridad import SAL_FORMULARIO, ip_cliente, sello_tiempo
 from .templatetags.perseus import pesos
 
@@ -271,6 +273,61 @@ class SeguridadSentinelTests(TestCase):
         self.assertIn('>On request</dt>', html)
         for resto in ('Quién', 'Cuánto', 'Tus archivos', 'días', 'computador', 'Respaldos'):
             self.assertNotIn(resto, html)
+
+
+@override_settings(SENTINEL_REVIEWS_KEY='clave-de-prueba')
+class OpinionesTests(TestCase):
+    """Las opiniones solo entran firmadas por Sentinel, y la sección no existe si no hay ninguna."""
+    ID = '5b0f0f1e-7a63-4c1a-9a53-2f6f0f6c1c11'
+
+    def setUp(self):
+        activate('es')
+        self.addCleanup(activate, 'es')
+
+    def mandar(self, clave='clave-de-prueba', **datos):
+        cuerpo = json.dumps({'accion': 'mostrar', 'id': self.ID, 'texto': 'Me avisan <antes> de que falle', 'firma': 'Logística Ejemplo',
+                             'desde': '2027-01-01', 'hora': int(time.time()), **datos}).encode()
+        firma = hmac.new(clave.encode(), cuerpo, hashlib.sha256).hexdigest()
+        return self.client.post('/api/opiniones/', cuerpo, content_type='application/json', headers={'X-Firma': firma}, secure=True).status_code
+
+    def pagina(self, prefijo=''):
+        return self.client.get(prefijo + '/sentinel-xo/', secure=True).content.decode()
+
+    def test_sin_opiniones_no_hay_seccion(self):
+        self.assertNotIn('id="opiniones"', self.pagina())
+
+    def test_se_muestra_se_cambia_y_se_quita(self):
+        self.assertEqual(self.mandar(), 200)
+        html = self.pagina()
+        self.assertIn('Me avisan &lt;antes&gt; de que falle', html)
+        self.assertIn('Lo que dice quien lo usa', html)
+        self.assertIn('Cliente desde enero de 2027', html)
+        self.assertIn('Client since January 2027', self.pagina('/en'))
+        self.assertEqual(self.mandar(texto='Otra cosa'), 200)
+        self.assertEqual(Opinion.objects.get().texto, 'Otra cosa')
+        self.assertEqual(self.mandar(accion='quitar'), 200)
+        self.assertEqual(self.mandar(accion='quitar'), 200)              # quitar dos veces no es un error
+        self.assertNotIn('id="opiniones"', self.pagina())
+
+    def test_solo_salen_las_tres_ultimas(self):
+        for n in range(5):
+            self.assertEqual(self.mandar(id=self.ID[:-1] + str(n), texto=f'Opinión número {n}'), 200)
+        html = self.pagina()
+        self.assertEqual([n for n in range(5) if f'Opinión número {n}' in html], [2, 3, 4])
+        self.assertLess(html.index('número 4'), html.index('número 3'))
+        self.assertIn('Nosotros elegimos cuáles se muestran', html)
+
+    def test_sin_la_firma_no_entra_nada(self):
+        self.assertEqual(self.mandar(clave='otra'), 403)
+        self.assertEqual(self.mandar(hora=int(time.time()) - 3600), 403)   # un mensaje viejo copiado
+        self.assertEqual(self.mandar(texto=' '), 400)
+        self.assertEqual(self.mandar(id='no-es-un-id'), 400)
+        self.assertEqual(self.mandar(accion='borrar-todo'), 400)
+        self.assertEqual(self.client.post('/api/opiniones/', b'{}', content_type='application/json', secure=True).status_code, 403)
+        self.assertEqual(self.client.get('/api/opiniones/', secure=True).status_code, 405)
+        with override_settings(SENTINEL_REVIEWS_KEY=''):
+            self.assertEqual(self.mandar(clave=''), 503)
+        self.assertFalse(Opinion.objects.exists())
 
 
 class IpClienteTests(TestCase):

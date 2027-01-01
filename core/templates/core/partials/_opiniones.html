@@ -1,0 +1,14 @@
+{% load i18n %}
+{# Opiniones de clientes de Sentinel XO (core/opiniones.py). La más nueva va grande. Sin ninguna, la sección no existe. #}
+<section id="opiniones" class="mx-auto max-w-site scroll-mt-20 px-5 pt-[clamp(72px,8vw,112px)] md:px-14">
+    <h2 class="p-h2 p-op-tit">{% if opiniones|length == 1 %}{% trans "Lo que dice quien lo usa" %}{% else %}{% trans "Lo que dicen quienes lo usan" %}{% endif %}</h2>
+    <div class="p-op">
+        {% for o in opiniones %}
+        <figure>
+            <blockquote lang="es">{{ o.texto }}</blockquote>
+            <figcaption><b lang="es">{{ o.firma }}</b>{% if o.desde %}<br>{% trans "Cliente desde" %} {% if LANGUAGE_CODE == 'en' %}{{ o.desde|date:"F Y" }}{% else %}{{ o.desde|date:"F \d\e Y" }}{% endif %}{% endif %}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+    <p class="p-op-nota">{% if opiniones|length == 1 %}{% trans "La escribió en su panel de Sentinel XO y autorizó publicarla." %}{% else %}{% trans "Las escribieron en su panel de Sentinel XO y autorizaron publicarlas. Nosotros elegimos cuáles se muestran." %}{% endif %}</p>
+</section>
